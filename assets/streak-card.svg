@@ -11,7 +11,7 @@
   <line x1="330" y1="28" x2="330" y2="167" stroke="#30363d" stroke-width="1"/>
 
   <g transform="translate(82.5, 0)">
-    <text x="0" y="78" class="num" text-anchor="middle">43</text>
+    <text x="0" y="78" class="num" text-anchor="middle">800</text>
     <text x="0" y="108" class="heading" text-anchor="middle">Total Contributions</text>
     <text x="0" y="132" class="range" text-anchor="middle">Jul 27, 2021 - Present</text>
   </g>
@@ -20,14 +20,14 @@
     <circle cx="0" cy="70" r="38" fill="none" stroke="#fb8c00" stroke-width="4.5"/>
     <circle cx="0" cy="32" r="10" fill="#151515"/>
     <path d="M0 22c2.5 3.4 5 5.4 5 8.5a5 5 0 1 1-10 0c0-2.1 1-4 2.4-5.4.2 1.4 1.1 2.2 2 2.4-.5-1.9-.2-3.7.6-5.5z" fill="#fb8c00"/>
-    <text x="0" y="80" class="num-accent" text-anchor="middle">1</text>
+    <text x="0" y="80" class="num-accent" text-anchor="middle">4</text>
     <text x="0" y="132" class="heading-accent" text-anchor="middle">Current Streak</text>
-    <text x="0" y="154" class="range" text-anchor="middle">Nov 27, 2026 - Nov 27, 2026</text>
+    <text x="0" y="154" class="range" text-anchor="middle">Nov 24, 2026 - Nov 27, 2026</text>
   </g>
 
   <g transform="translate(412.5, 0)">
-    <text x="0" y="78" class="num" text-anchor="middle">2</text>
+    <text x="0" y="78" class="num" text-anchor="middle">13</text>
     <text x="0" y="108" class="heading" text-anchor="middle">Longest Streak</text>
-    <text x="0" y="132" class="range" text-anchor="middle">Nov 11, 2026 - Nov 12, 2026</text>
+    <text x="0" y="132" class="range" text-anchor="middle">Oct 11, 2021 - Oct 23, 2021</text>
   </g>
 </svg>
