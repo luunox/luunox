@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="511" height="203" viewBox="-8 -4 511 203" role="img" aria-label="Most Used Languages">
+  <style>
+    .title { font: 700 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #fe428e; }
+    .lang-name { font: 600 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7; }
+    .lang-pct { font: 700 12.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #f8d847; }
+    .empty { font: 600 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8b88a8; }
+    .footer { font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8b88a8; }
+  </style>
+  <defs>
+    <clipPath id="lang-bar-clip">
+      <rect x="25" y="50" width="445" height="10" rx="5"/>
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="#141321" stroke="#2b2847"/>
+  <text x="25" y="34" class="title">Most Used Languages</text>
+  <rect x="25" y="50" width="445" height="10" rx="5" fill="#2b2847"/>
+  <g clip-path="url(#lang-bar-clip)">
+    <rect x="25.00" y="50" width="226.47" height="10" fill="#e38c00"/>
+    <rect x="251.47" y="50" width="67.23" height="10" fill="#3178c6"/>
+    <rect x="318.70" y="50" width="60.41" height="10" fill="#7355dd"/>
+    <rect x="379.11" y="50" width="52.16" height="10" fill="#663399"/>
+    <rect x="431.27" y="50" width="15.72" height="10" fill="#f1e05a"/>
+    <rect x="446.99" y="50" width="9.09" height="10" fill="#e34c26"/>
+    <rect x="456.08" y="50" width="7.93" height="10" fill="#c6538c"/>
+    <rect x="464.01" y="50" width="5.99" height="10" fill="#3572A5"/>
+  </g>
+  <g transform="translate(25, 86)">
+    <circle cx="5" cy="-4.5" r="5" fill="#e38c00"/>
+    <text x="17" y="0" class="lang-name">TSQL <tspan class="lang-pct">50.89%</tspan></text>
+  </g>
+  <g transform="translate(258, 86)">
+    <circle cx="5" cy="-4.5" r="5" fill="#3178c6"/>
+    <text x="17" y="0" class="lang-name">TypeScript <tspan class="lang-pct">15.11%</tspan></text>
+  </g>
+  <g transform="translate(25, 109)">
+    <circle cx="5" cy="-4.5" r="5" fill="#7355dd"/>
+    <text x="17" y="0" class="lang-name">C# <tspan class="lang-pct">13.57%</tspan></text>
+  </g>
+  <g transform="translate(258, 109)">
+    <circle cx="5" cy="-4.5" r="5" fill="#663399"/>
+    <text x="17" y="0" class="lang-name">CSS <tspan class="lang-pct">11.72%</tspan></text>
+  </g>
+  <g transform="translate(25, 132)">
+    <circle cx="5" cy="-4.5" r="5" fill="#f1e05a"/>
+    <text x="17" y="0" class="lang-name">JavaScript <tspan class="lang-pct">3.53%</tspan></text>
+  </g>
+  <g transform="translate(258, 132)">
+    <circle cx="5" cy="-4.5" r="5" fill="#e34c26"/>
+    <text x="17" y="0" class="lang-name">HTML <tspan class="lang-pct">2.04%</tspan></text>
+  </g>
+  <g transform="translate(25, 155)">
+    <circle cx="5" cy="-4.5" r="5" fill="#c6538c"/>
+    <text x="17" y="0" class="lang-name">SCSS <tspan class="lang-pct">1.78%</tspan></text>
+  </g>
+  <g transform="translate(258, 155)">
+    <circle cx="5" cy="-4.5" r="5" fill="#3572A5"/>
+    <text x="17" y="0" class="lang-name">Python <tspan class="lang-pct">1.35%</tspan></text>
+  </g>
+  <text x="475" y="182" class="footer" text-anchor="end">2 cuentas (incl. privado) · 2026-11-27</text>
+</svg>

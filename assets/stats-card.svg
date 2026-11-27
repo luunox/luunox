@@ -13,7 +13,7 @@
   <g transform="translate(25, 60)">
     <g transform="translate(0, -12)"><circle cx="8" cy="8" r="2.5" fill="none" stroke="#fe428e" stroke-width="1.6"/><line x1="2" y1="8" x2="5.5" y2="8" stroke="#fe428e" stroke-width="1.6" stroke-linecap="round"/><line x1="10.5" y1="8" x2="14" y2="8" stroke="#fe428e" stroke-width="1.6" stroke-linecap="round"/></g>
     <text x="24" y="0" class="label">Total Commits:</text>
-    <text x="215" y="0" class="value" text-anchor="end">627</text>
+    <text x="215" y="0" class="value" text-anchor="end">628</text>
   </g>
   <g transform="translate(25, 84)">
     <g transform="translate(0, -12)"><circle cx="4.5" cy="4" r="1.8" fill="none" stroke="#fe428e" stroke-width="1.5"/><circle cx="4.5" cy="12" r="1.8" fill="none" stroke="#fe428e" stroke-width="1.5"/><circle cx="11.5" cy="12" r="1.8" fill="none" stroke="#fe428e" stroke-width="1.5"/><line x1="4.5" y1="5.8" x2="4.5" y2="10.2" stroke="#fe428e" stroke-width="1.5"/><path d="M6.3 4h3.2a2 2 0 0 1 2 2v4.2" fill="none" stroke="#fe428e" stroke-width="1.5"/></g>
@@ -38,7 +38,7 @@
   <g transform="translate(382, 100)">
     <circle cx="0" cy="0" r="44" fill="none" stroke="#2b2847" stroke-width="7"/>
     <circle cx="0" cy="0" r="44" fill="none" stroke="#fe428e" stroke-width="7" stroke-dasharray="220 276" stroke-linecap="round" transform="rotate(-90)"/>
-    <text x="0" y="4" class="ring-val" text-anchor="middle">801</text>
+    <text x="0" y="4" class="ring-val" text-anchor="middle">802</text>
     <text x="0" y="20" class="ring-sub" text-anchor="middle">Contribuciones</text>
   </g>
   <text x="475" y="182" class="footer" text-anchor="end">2 cuentas (incl. privado) · 2026-11-27</text>

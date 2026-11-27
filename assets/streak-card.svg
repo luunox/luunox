@@ -11,7 +11,7 @@
   <line x1="330" y1="28" x2="330" y2="167" stroke="#30363d" stroke-width="1"/>
 
   <g transform="translate(82.5, 0)">
-    <text x="0" y="78" class="num" text-anchor="middle">801</text>
+    <text x="0" y="78" class="num" text-anchor="middle">802</text>
     <text x="0" y="108" class="heading" text-anchor="middle">Total Contributions</text>
     <text x="0" y="132" class="range" text-anchor="middle">Jul 27, 2021 - Present</text>
   </g>
