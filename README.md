@@ -73,8 +73,6 @@ hobbies: ["Gaming", "Cinema", "Basket", "Art", "Comedy"]
 <p align="center">
   <picture><img src="./assets/stats-card.svg" alt="stats" width="418" /></picture>
   <picture><img src="./assets/streak-card.svg" alt="luunox" width="418" /></picture>
-</p>
-<p align="center">
   <picture><img src="./assets/top-langs-card.svg" alt="Most Used Languages" width="418" /></picture>
 </p>
 
