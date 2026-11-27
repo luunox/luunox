@@ -70,11 +70,10 @@ hobbies: ["Gaming", "Cinema", "Basket", "Art", "Comedy"]
 ---
 
 <h2> 📊 &nbsp;Un poco de mis estadísticas</h2>
-<div>
-  <img align="left" src="https://github-stats-extended.vercel.app/api?username=luunox&theme=radical" alt="stats" width="47%" height="170px" />
-  <img align="right" src="https://github-readme-streak-stats.herokuapp.com/?user=luunox&theme=dark" alt="luunox" width="47%" height="170px" />
-</div>
-<br clear="both" />
+<p align="center">
+  <img src="https://github-stats-extended.vercel.app/api?username=luunox&theme=radical&card_width=495" alt="stats" width="49%" />
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=luunox&theme=dark" alt="luunox" width="49%" />
+</p>
 
 ---
 
