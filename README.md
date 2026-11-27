@@ -71,8 +71,8 @@ hobbies: ["Gaming", "Cinema", "Basket", "Art", "Comedy"]
 
 <h2> 📊 &nbsp;Un poco de mis estadísticas</h2>
 <p align="center">
-  <picture><img src="./assets/stats-card.svg" alt="stats" width="48%" /></picture>&nbsp;&nbsp;&nbsp;&nbsp;
-  <picture><img src="./assets/streak-card.svg" alt="luunox" width="48%" /></picture>
+  <picture><img src="./assets/stats-card.svg" alt="stats" width="418" /></picture>
+  <picture><img src="./assets/streak-card.svg" alt="luunox" width="418" /></picture>
 </p>
 
 ---

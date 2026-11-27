@@ -313,7 +313,7 @@ function renderStatsSvg(agg, accountCount, includesPrivate) {
     })
     .join('');
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-label="${escapeXml(title)}">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="511" height="203" viewBox="-8 -4 511 203" role="img" aria-label="${escapeXml(title)}">
   <style>
     .title { font: 700 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #fe428e; }
     .label { font: 600 13.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7; }
@@ -347,7 +347,7 @@ function renderStreakSvg(streaks) {
       ? `${formatShortDate(streaks.longestStreak.start)} - ${formatShortDate(streaks.longestStreak.end)}`
       : 'Sin contribuciones';
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-label="GitHub Contribution Streak">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="511" height="203" viewBox="-8 -4 511 203" role="img" aria-label="GitHub Contribution Streak">
   <style>
     .num { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: #ffffff; }
     .num-accent { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: #fb8c00; }
