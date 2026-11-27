@@ -63,6 +63,30 @@ async function graphqlRequest(token, query, variables = {}) {
   return json.data;
 }
 
+async function graphqlRequestAllowPartial(token, query, variables = {}) {
+  const res = await fetch(GRAPHQL_ENDPOINT, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+      'User-Agent': 'luunox-profile-stats-action',
+    },
+    body: JSON.stringify({ query, variables }),
+  });
+
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`GitHub GraphQL HTTP ${res.status}: ${body.slice(0, 300)}`);
+  }
+
+  const json = await res.json();
+  if (!json.data && json.errors?.length) {
+    const msgs = json.errors.map((e) => e.message).join('; ');
+    throw new Error(`GitHub GraphQL error: ${msgs}`);
+  }
+  return json.data;
+}
+
 const VIEWER_PROFILE_QUERY = `
   query {
     viewer {
@@ -92,6 +116,69 @@ const USER_PROFILE_QUERY = `
       }
       repositoriesContributedTo(contributionTypes: [COMMIT, PULL_REQUEST, ISSUE, PULL_REQUEST_REVIEW]) {
         totalCount
+      }
+    }
+  }
+`;
+
+const VIEWER_LANGUAGES_QUERY = `
+  query($after: String) {
+    viewer {
+      repositories(
+        first: 100
+        after: $after
+        ownerAffiliations: [OWNER, COLLABORATOR, ORGANIZATION_MEMBER]
+        isFork: false
+        orderBy: { field: PUSHED_AT, direction: DESC }
+      ) {
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+        nodes {
+          nameWithOwner
+          languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+            edges {
+              size
+              node {
+                name
+                color
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+`;
+
+const USER_LANGUAGES_QUERY = `
+  query($login: String!, $after: String) {
+    user(login: $login) {
+      repositories(
+        first: 100
+        after: $after
+        ownerAffiliations: OWNER
+        isFork: false
+        privacy: PUBLIC
+        orderBy: { field: PUSHED_AT, direction: DESC }
+      ) {
+        pageInfo {
+          hasNextPage
+          endCursor
+        }
+        nodes {
+          nameWithOwner
+          languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
+            edges {
+              size
+              node {
+                name
+                color
+              }
+            }
+          }
+        }
       }
     }
   }
@@ -197,6 +284,30 @@ async function collectAccountStats(source) {
     0,
   );
 
+  const repoLanguages = [];
+  let after = null;
+  for (let page = 0; page < 3; page += 1) {
+    try {
+      const langData =
+        source.mode === 'viewer'
+          ? (await graphqlRequestAllowPartial(source.token, VIEWER_LANGUAGES_QUERY, { after }))?.viewer
+          : (await graphqlRequestAllowPartial(source.token, USER_LANGUAGES_QUERY, { login: profileData.login, after }))?.user;
+      const conn = langData?.repositories;
+      if (!conn) break;
+      for (const repo of conn.nodes || []) {
+        if (!repo?.nameWithOwner) continue;
+        repoLanguages.push({
+          nameWithOwner: repo.nameWithOwner,
+          edges: repo.languages?.edges || [],
+        });
+      }
+      if (!conn.pageInfo?.hasNextPage || !conn.pageInfo?.endCursor) break;
+      after = conn.pageInfo.endCursor;
+    } catch {
+      break;
+    }
+  }
+
   return {
     login: profileData.login,
     commits: commits + restricted,
@@ -207,6 +318,7 @@ async function collectAccountStats(source) {
     contributedRepos: profileData.repositoriesContributedTo?.totalCount || 0,
     stars,
     daily,
+    repoLanguages,
   };
 }
 
@@ -383,6 +495,83 @@ function renderStreakSvg(streaks) {
 `;
 }
 
+function renderTopLangsSvg(topLangs, accountCount, includesPrivate) {
+  const today = new Date().toISOString().slice(0, 10);
+  const footer =
+    accountCount > 1
+      ? `${accountCount} cuentas (incl. privado) · ${today}`
+      : includesPrivate
+        ? `1 cuenta (incl. privado) · ${today}`
+        : `1 cuenta (público) · ${today}`;
+
+  const barX = 25;
+  const barY = 50;
+  const barWidth = 445;
+  const barHeight = 10;
+
+  const displayed = topLangs.slice(0, 8);
+  const totalBytes = displayed.reduce((sum, lang) => sum + lang.size, 0);
+
+  let barSegments = '';
+  let legendItems = '';
+
+  if (displayed.length > 0 && totalBytes > 0) {
+    let offsetX = barX;
+    barSegments = displayed
+      .map((lang, idx) => {
+        const isLast = idx === displayed.length - 1;
+        const segW = isLast
+          ? Math.max(0, barX + barWidth - offsetX)
+          : (lang.size / totalBytes) * barWidth;
+        const rect = `<rect x="${offsetX.toFixed(2)}" y="${barY}" width="${segW.toFixed(2)}" height="${barHeight}" fill="${escapeXml(lang.color)}"/>`;
+        offsetX += segW;
+        return rect;
+      })
+      .join('\n    ');
+
+    legendItems = displayed
+      .map((lang, idx) => {
+        const col = idx % 2;
+        const row = Math.floor(idx / 2);
+        const x = col === 0 ? 25 : 258;
+        const y = 86 + row * 23;
+        const pct = ((lang.size / totalBytes) * 100).toFixed(2);
+        return `
+  <g transform="translate(${x}, ${y})">
+    <circle cx="5" cy="-4.5" r="5" fill="${escapeXml(lang.color)}"/>
+    <text x="17" y="0" class="lang-name">${escapeXml(lang.name)} <tspan class="lang-pct">${pct}%</tspan></text>
+  </g>`;
+      })
+      .join('');
+  } else {
+    legendItems = `
+  <text x="247.5" y="118" class="empty" text-anchor="middle">Sin datos de lenguajes disponibles</text>`;
+  }
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="511" height="203" viewBox="-8 -4 511 203" role="img" aria-label="Most Used Languages">
+  <style>
+    .title { font: 700 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #fe428e; }
+    .lang-name { font: 600 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7; }
+    .lang-pct { font: 700 12.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #f8d847; }
+    .empty { font: 600 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8b88a8; }
+    .footer { font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8b88a8; }
+  </style>
+  <defs>
+    <clipPath id="lang-bar-clip">
+      <rect x="${barX}" y="${barY}" width="${barWidth}" height="${barHeight}" rx="5"/>
+    </clipPath>
+  </defs>
+  <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="#141321" stroke="#2b2847"/>
+  <text x="25" y="34" class="title">Most Used Languages</text>
+  <rect x="${barX}" y="${barY}" width="${barWidth}" height="${barHeight}" rx="5" fill="#2b2847"/>
+  <g clip-path="url(#lang-bar-clip)">
+    ${barSegments}
+  </g>${legendItems}
+  <text x="475" y="182" class="footer" text-anchor="end">${escapeXml(footer)}</text>
+</svg>
+`;
+}
+
 async function main() {
   const personalToken = process.env.STATS_TOKEN_PERSONAL?.trim();
   const workToken = process.env.STATS_TOKEN_WORK?.trim();
@@ -411,6 +600,8 @@ async function main() {
   }
 
   const combinedDaily = new Map();
+  const seenRepos = new Set();
+  const languageTotals = new Map();
   const totals = {
     commits: 0,
     prs: 0,
@@ -434,20 +625,44 @@ async function main() {
     for (const [date, count] of acc.daily.entries()) {
       combinedDaily.set(date, (combinedDaily.get(date) || 0) + count);
     }
+
+    for (const repo of acc.repoLanguages || []) {
+      const repoKey = repo.nameWithOwner.toLowerCase();
+      if (seenRepos.has(repoKey)) continue;
+      seenRepos.add(repoKey);
+
+      for (const edge of repo.edges || []) {
+        const name = edge?.node?.name;
+        const size = edge?.size || 0;
+        if (!name || size <= 0) continue;
+        const color = edge.node.color || '#858585';
+        const existing = languageTotals.get(name);
+        if (existing) {
+          existing.size += size;
+        } else {
+          languageTotals.set(name, { name, color, size });
+        }
+      }
+    }
   }
+
+  const topLangs = Array.from(languageTotals.values()).sort((a, b) => b.size - a.size);
 
   const streaks = computeStreaks(combinedDaily);
   totals.totalContributions = streaks.totalContributions;
 
   const statsSvg = renderStatsSvg(totals, accountStats.length, includesPrivate);
   const streakSvg = renderStreakSvg(streaks);
+  const topLangsSvg = renderTopLangsSvg(topLangs, accountStats.length, includesPrivate);
 
   const statsPath = resolve('assets/stats-card.svg');
   const streakPath = resolve('assets/streak-card.svg');
+  const topLangsPath = resolve('assets/top-langs-card.svg');
 
   await mkdir(dirname(statsPath), { recursive: true });
   await writeFile(statsPath, statsSvg, 'utf8');
   await writeFile(streakPath, streakSvg, 'utf8');
+  await writeFile(topLangsPath, topLangsSvg, 'utf8');
 
   console.log(
     JSON.stringify({
@@ -461,6 +676,7 @@ async function main() {
       totalContributions: streaks.totalContributions,
       currentStreak: streaks.currentStreak.length,
       longestStreak: streaks.longestStreak.length,
+      topLanguagesCount: topLangs.length,
     }),
   );
 }
