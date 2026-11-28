@@ -19,41 +19,19 @@
   <picture><img src="https://komarev.com/ghpvc/?username=luunox&label=VISTAS+DEL+PERFIL&color=fe428e&style=for-the-badge" alt="Vistas del perfil" /></picture>
 </p>
 
----
+<p align="center">
+  <picture><img src="./assets/divider-tech.svg" alt="" width="100%" /></picture>
+</p>
 
 <h2> 👨🏻‍💻 &nbsp;Un pequeño resumen de mi y mis intereses</h2>
 
-```yaml
-name: Kevin Rojas
-located_in: Lima, Perú
-current_job: Full Stack Developer
-education:
-  [
-    "Self-Taught Developer and Designer",
-  ]
-company: Luunox
+<p align="center">
+  <picture><img src="./assets/about-terminal.svg" alt="Resumen de Kevin Rojas" width="100%" /></picture>
+</p>
 
-fields_of_interests:
-  [
-    "UI/UX",
-    "IOT + IA",
-    "Data Science",
-    "Web Development",
-    "Machine Learning",
-  ]
-technical_background:
-  [
-    "Full Stack Developer"
-    "Intern - Internet Of Things",
-    "Intern - Data Science & Machine Learning in Python",
-  ]
-  
-currently_learning: ["Kubernetes"]
-Goals: ["Create a project for blind persons can see again."]
-hobbies: ["Gaming", "Cinema", "Basket", "Art", "Comedy"]
-```
-
----
+<p align="center">
+  <picture><img src="./assets/divider-tech.svg" alt="" width="100%" /></picture>
+</p>
 
 <h2> 📊 &nbsp;Un poco de mis estadísticas</h2>
 <p align="center">
@@ -62,7 +40,9 @@ hobbies: ["Gaming", "Cinema", "Basket", "Art", "Comedy"]
   <picture><img src="./assets/top-langs-card.svg" alt="Most Used Languages" width="418" /></picture>
 </p>
 
----
+<p align="center">
+  <picture><img src="./assets/divider-tech.svg" alt="" width="100%" /></picture>
+</p>
 
 <h2> 🏆 &nbsp;GitHub Trophies</h2>
 <p align="center">
@@ -70,7 +50,9 @@ hobbies: ["Gaming", "Cinema", "Basket", "Art", "Comedy"]
   <picture><img src="./assets/trophies-2.svg" alt="GitHub Trophies" width="418" /></picture>
 </p>
 
----
+<p align="center">
+  <picture><img src="./assets/divider-tech.svg" alt="" width="100%" /></picture>
+</p>
 
 <h2> 🚀 &nbsp;Algunas herramientas que he aprendido</h2>
 
@@ -169,7 +151,9 @@ hobbies: ["Gaming", "Cinema", "Basket", "Art", "Comedy"]
   <a href="https://www.arduino.cc/" target="_blank" rel="noreferrer"><img src="https://cdn.worldvectorlogo.com/logos/arduino-1.svg" alt="arduino" width="45" height="45"/></a>
 </p>
 
----
+<p align="center">
+  <picture><img src="./assets/divider-tech.svg" alt="" width="100%" /></picture>
+</p>
 
 <p align="center">
   <picture><img src="./assets/footer-wave.svg" alt="Gracias por visitar mi perfil" width="100%" /></picture>

@@ -427,6 +427,24 @@ function renderStatsSvg(agg, accountCount, includesPrivate) {
     .join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="511" height="203" viewBox="-8 -4 511 203" role="img" aria-label="${escapeXml(title)}">
+  <defs>
+    <linearGradient id="sBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0c18"/>
+      <stop offset="100%" stop-color="#151428"/>
+    </linearGradient>
+    <radialGradient id="sGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fe428e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fe428e" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fe428e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#fe428e" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="sClip">
+      <rect x="0.5" y="0.5" width="494" height="194" rx="6"/>
+    </clipPath>
+  </defs>
   <style>
     .title { font: 700 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #fe428e; }
     .label { font: 600 13.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7; }
@@ -434,8 +452,29 @@ function renderStatsSvg(agg, accountCount, includesPrivate) {
     .ring-val { font: 700 22px 'Segoe UI', Ubuntu, Sans-Serif; fill: #f8d847; }
     .ring-sub { font: 600 10.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7; }
     .footer { font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8b88a8; }
+    .s-glow { animation: sDrift 11s ease-in-out infinite; }
+    .s-beam { animation: sSweep 5.5s linear infinite; }
+    @keyframes sDrift {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-35px, 18px); }
+    }
+    @keyframes sSweep {
+      0% { transform: translateX(-160px); }
+      100% { transform: translateX(520px); }
+    }
   </style>
-  <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="#141321" stroke="#2b2847"/>
+  <g clip-path="url(#sClip)">
+    <rect x="0" y="0" width="495" height="195" fill="url(#sBg)"/>
+    <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+      <line x1="0" y1="39" x2="495" y2="39"/><line x1="0" y1="78" x2="495" y2="78"/>
+      <line x1="0" y1="117" x2="495" y2="117"/><line x1="0" y1="156" x2="495" y2="156"/>
+      <line x1="99" y1="0" x2="99" y2="195"/><line x1="198" y1="0" x2="198" y2="195"/>
+      <line x1="297" y1="0" x2="297" y2="195"/><line x1="396" y1="0" x2="396" y2="195"/>
+    </g>
+    <g class="s-glow"><circle cx="395" cy="90" r="130" fill="url(#sGlow)"/></g>
+    <rect class="s-beam" x="0" y="0.5" width="150" height="2" fill="url(#sBeam)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="none" stroke="#2b2847"/>
   <text x="25" y="34" class="title">${escapeXml(title)}</text>
   ${rowsSvg}
   <g transform="translate(382, 100)">
@@ -461,16 +500,55 @@ function renderStreakSvg(streaks) {
       : 'Sin contribuciones';
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="511" height="203" viewBox="-8 -4 511 203" role="img" aria-label="GitHub Contribution Streak">
+  <defs>
+    <linearGradient id="kBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0c18"/>
+      <stop offset="100%" stop-color="#151428"/>
+    </linearGradient>
+    <radialGradient id="kGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fb8c00" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fb8c00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fb8c00" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#f8d847" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#fe428e" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="kClip">
+      <rect x="0.5" y="0.5" width="494" height="194" rx="6"/>
+    </clipPath>
+  </defs>
   <style>
     .num { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: #ffffff; }
     .num-accent { font: 700 28px 'Segoe UI', Ubuntu, Sans-Serif; fill: #fb8c00; }
-    .heading { font: 600 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #9e9e9e; }
+    .heading { font: 600 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7; }
     .heading-accent { font: 700 13.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #fb8c00; }
-    .range { font: 400 11px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8b949e; }
+    .range { font: 400 11px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8b88a8; }
+    .k-glow { animation: kPulse 4.5s ease-in-out infinite; }
+    .k-beam { animation: kSweep 6s linear infinite; }
+    @keyframes kPulse {
+      0%, 100% { opacity: 0.65; }
+      50% { opacity: 1; }
+    }
+    @keyframes kSweep {
+      0% { transform: translateX(520px); }
+      100% { transform: translateX(-160px); }
+    }
   </style>
-  <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="#151515" stroke="#30363d"/>
-  <line x1="165" y1="28" x2="165" y2="167" stroke="#30363d" stroke-width="1"/>
-  <line x1="330" y1="28" x2="330" y2="167" stroke="#30363d" stroke-width="1"/>
+  <g clip-path="url(#kClip)">
+    <rect x="0" y="0" width="495" height="195" fill="url(#kBg)"/>
+    <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+      <line x1="0" y1="39" x2="495" y2="39"/><line x1="0" y1="78" x2="495" y2="78"/>
+      <line x1="0" y1="117" x2="495" y2="117"/><line x1="0" y1="156" x2="495" y2="156"/>
+      <line x1="99" y1="0" x2="99" y2="195"/><line x1="198" y1="0" x2="198" y2="195"/>
+      <line x1="297" y1="0" x2="297" y2="195"/><line x1="396" y1="0" x2="396" y2="195"/>
+    </g>
+    <circle class="k-glow" cx="247.5" cy="76" r="115" fill="url(#kGlow)"/>
+    <rect class="k-beam" x="0" y="0.5" width="150" height="2" fill="url(#kBeam)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="none" stroke="#2b2847"/>
+  <line x1="165" y1="28" x2="165" y2="167" stroke="#2b2847" stroke-width="1"/>
+  <line x1="330" y1="28" x2="330" y2="167" stroke="#2b2847" stroke-width="1"/>
 
   <g transform="translate(82.5, 0)">
     <text x="0" y="78" class="num" text-anchor="middle">${escapeXml(formatNumber(streaks.totalContributions))}</text>
@@ -480,7 +558,7 @@ function renderStreakSvg(streaks) {
 
   <g transform="translate(247.5, 0)">
     <circle cx="0" cy="70" r="38" fill="none" stroke="#fb8c00" stroke-width="4.5"/>
-    <circle cx="0" cy="32" r="10" fill="#151515"/>
+    <circle cx="0" cy="32" r="10" fill="#121122"/>
     <path d="M0 22c2.5 3.4 5 5.4 5 8.5a5 5 0 1 1-10 0c0-2.1 1-4 2.4-5.4.2 1.4 1.1 2.2 2 2.4-.5-1.9-.2-3.7.6-5.5z" fill="#fb8c00"/>
     <text x="0" y="80" class="num-accent" text-anchor="middle">${escapeXml(formatNumber(streaks.currentStreak.length))}</text>
     <text x="0" y="132" class="heading-accent" text-anchor="middle">Current Streak</text>
@@ -550,19 +628,56 @@ function renderTopLangsSvg(topLangs, accountCount, includesPrivate) {
   }
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="511" height="203" viewBox="-8 -4 511 203" role="img" aria-label="Most Used Languages">
+  <defs>
+    <linearGradient id="lBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0c18"/>
+      <stop offset="100%" stop-color="#151428"/>
+    </linearGradient>
+    <radialGradient id="lGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#a9fef7" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="lClip">
+      <rect x="0.5" y="0.5" width="494" height="194" rx="6"/>
+    </clipPath>
+    <clipPath id="lang-bar-clip">
+      <rect x="${barX}" y="${barY}" width="${barWidth}" height="${barHeight}" rx="5"/>
+    </clipPath>
+  </defs>
   <style>
     .title { font: 700 18px 'Segoe UI', Ubuntu, Sans-Serif; fill: #fe428e; }
     .lang-name { font: 600 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7; }
     .lang-pct { font: 700 12.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #f8d847; }
     .empty { font: 600 13px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8b88a8; }
     .footer { font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8b88a8; }
+    .l-glow { animation: lDrift 12s ease-in-out infinite; }
+    .l-beam { animation: lSweep 5.2s linear infinite; }
+    @keyframes lDrift {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(45px, -16px); }
+    }
+    @keyframes lSweep {
+      0% { transform: translateX(-160px); }
+      100% { transform: translateX(520px); }
+    }
   </style>
-  <defs>
-    <clipPath id="lang-bar-clip">
-      <rect x="${barX}" y="${barY}" width="${barWidth}" height="${barHeight}" rx="5"/>
-    </clipPath>
-  </defs>
-  <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="#141321" stroke="#2b2847"/>
+  <g clip-path="url(#lClip)">
+    <rect x="0" y="0" width="495" height="195" fill="url(#lBg)"/>
+    <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+      <line x1="0" y1="39" x2="495" y2="39"/><line x1="0" y1="78" x2="495" y2="78"/>
+      <line x1="0" y1="117" x2="495" y2="117"/><line x1="0" y1="156" x2="495" y2="156"/>
+      <line x1="99" y1="0" x2="99" y2="195"/><line x1="198" y1="0" x2="198" y2="195"/>
+      <line x1="297" y1="0" x2="297" y2="195"/><line x1="396" y1="0" x2="396" y2="195"/>
+    </g>
+    <g class="l-glow"><circle cx="110" cy="145" r="140" fill="url(#lGlow)"/></g>
+    <rect class="l-beam" x="0" y="0.5" width="150" height="2" fill="url(#lBeam)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="none" stroke="#2b2847"/>
   <text x="25" y="34" class="title">Most Used Languages</text>
   <rect x="${barX}" y="${barY}" width="${barWidth}" height="${barHeight}" rx="5" fill="#2b2847"/>
   <g clip-path="url(#lang-bar-clip)">
@@ -707,11 +822,19 @@ function renderTrophyGroupSvg(trophies, label) {
 
       return `
   <g transform="translate(${x}, 0)">
-    <rect x="0.5" y="0.5" width="${cardW - 1}" height="${cardH - 1}" rx="6" fill="#141321" stroke="#2b2847"/>
+    <g clip-path="url(#tc${idx})">
+      <rect x="0" y="0" width="${cardW}" height="${cardH}" fill="url(#tCardBg)"/>
+      <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+        <line x1="0" y1="41" x2="${cardW}" y2="41"/><line x1="0" y1="82" x2="${cardW}" y2="82"/><line x1="0" y1="123" x2="${cardW}" y2="123"/>
+        <line x1="52" y1="0" x2="52" y2="${cardH}"/><line x1="104" y1="0" x2="104" y2="${cardH}"/>
+      </g>
+      <rect class="t-beam" x="0" y="0.5" width="75" height="2" fill="url(#tBeam)" style="animation-delay:${(idx * 1.4).toFixed(1)}s"/>
+    </g>
+    <rect x="0.5" y="0.5" width="${cardW - 1}" height="${cardH - 1}" rx="6" fill="none" stroke="#2b2847"/>
     <text x="${cardW / 2}" y="24" class="t-title" text-anchor="middle">${escapeXml(t.title)}</text>
 
     <g transform="translate(${cardW / 2}, 62)">
-      <circle cx="0" cy="0" r="24" fill="${p.ring}" opacity="0.55"/>
+      <circle class="t-aura" cx="0" cy="0" r="24" fill="${p.ring}" style="animation-delay:${(idx * 0.8).toFixed(1)}s"/>
       <path d="M-13,-14 H13 V-4 C13,5 7,11 0,12 C-7,11 -13,5 -13,-4 Z" fill="${p.main}"/>
       <path d="M-13,-11 H-19 C-19,-3 -16,2 -11,3" fill="none" stroke="${p.main}" stroke-width="2.6" stroke-linecap="round"/>
       <path d="M13,-11 H19 C19,-3 16,2 11,3" fill="none" stroke="${p.main}" stroke-width="2.6" stroke-linecap="round"/>
@@ -729,10 +852,34 @@ function renderTrophyGroupSvg(trophies, label) {
     .join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="511" height="173" viewBox="-8 -4 511 173" role="img" aria-label="${escapeXml(label)}">
+  <defs>
+    <linearGradient id="tCardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0c18"/>
+      <stop offset="100%" stop-color="#151428"/>
+    </linearGradient>
+    <linearGradient id="tBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fe428e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#a9fef7" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fe428e" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="tc0"><rect x="0.5" y="0.5" width="${cardW - 1}" height="${cardH - 1}" rx="6"/></clipPath>
+    <clipPath id="tc1"><rect x="0.5" y="0.5" width="${cardW - 1}" height="${cardH - 1}" rx="6"/></clipPath>
+    <clipPath id="tc2"><rect x="0.5" y="0.5" width="${cardW - 1}" height="${cardH - 1}" rx="6"/></clipPath>
+  </defs>
   <style>
     .t-title { font: 700 13.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #fe428e; }
     .t-sub { font: 600 11.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7; }
     .t-val { font: 700 12.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #f8d847; }
+    .t-aura { animation: tPulse 3.6s ease-in-out infinite; }
+    .t-beam { animation: tSweep 5s linear infinite; }
+    @keyframes tPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.88; }
+    }
+    @keyframes tSweep {
+      0% { transform: translateX(-80px); }
+      100% { transform: translateX(170px); }
+    }
   </style>${cards}
 </svg>
 `;
