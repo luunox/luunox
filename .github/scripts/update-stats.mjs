@@ -450,7 +450,7 @@ function renderStatsSvg(agg, accountCount, includesPrivate) {
     .label { font: 600 13.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7; }
     .value { font: 700 13.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #f8d847; }
     .ring-val { font: 700 22px 'Segoe UI', Ubuntu, Sans-Serif; fill: #f8d847; }
-    .ring-sub { font: 600 10.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7; }
+    .ring-sub { font: 600 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7; }
     .footer { font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8b88a8; }
     .s-glow { animation: sDrift 11s ease-in-out infinite; }
     .s-beam { animation: sSweep 5.5s linear infinite; }
@@ -477,11 +477,11 @@ function renderStatsSvg(agg, accountCount, includesPrivate) {
   <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="none" stroke="#2b2847"/>
   <text x="25" y="34" class="title">${escapeXml(title)}</text>
   ${rowsSvg}
-  <g transform="translate(382, 100)">
-    <circle cx="0" cy="0" r="44" fill="none" stroke="#2b2847" stroke-width="7"/>
-    <circle cx="0" cy="0" r="44" fill="none" stroke="#fe428e" stroke-width="7" stroke-dasharray="220 276" stroke-linecap="round" transform="rotate(-90)"/>
-    <text x="0" y="4" class="ring-val" text-anchor="middle">${escapeXml(formatCompact(agg.totalContributions))}</text>
-    <text x="0" y="20" class="ring-sub" text-anchor="middle">Contribuciones</text>
+  <g transform="translate(382, 98)">
+    <circle cx="0" cy="0" r="52" fill="none" stroke="#2b2847" stroke-width="7"/>
+    <circle cx="0" cy="0" r="52" fill="none" stroke="#fe428e" stroke-width="7" stroke-dasharray="260 327" stroke-linecap="round" transform="rotate(-90)"/>
+    <text x="0" y="2" class="ring-val" text-anchor="middle">${escapeXml(formatCompact(agg.totalContributions))}</text>
+    <text x="0" y="19" class="ring-sub" text-anchor="middle">Contribuciones</text>
   </g>
   <text x="475" y="182" class="footer" text-anchor="end">${escapeXml(footer)}</text>
 </svg>
