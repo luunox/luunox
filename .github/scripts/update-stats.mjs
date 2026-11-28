@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 
 const GRAPHQL_ENDPOINT = 'https://api.github.com/graphql';
@@ -932,7 +932,7 @@ function renderTrophyGroupSvg(trophies, label) {
 `;
 }
 
-function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountCount, includesPrivate) {
+function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, techCategories, accountCount, includesPrivate) {
   const today = new Date().toISOString().slice(0, 10);
   const footer =
     accountCount > 1
@@ -951,7 +951,53 @@ function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountC
       ? `${formatShortDate(streaks.longestStreak.start)} - ${formatShortDate(streaks.longestStreak.end)}`
       : 'Sin contribuciones';
 
-  // Deterministic rich starfield across the entire 900x1360 space canvas
+  // Tech stack layout (67 inline vector icons across 7 categories)
+  const safeTechCategories = Array.isArray(techCategories) ? techCategories : [];
+  const totalTechCount = safeTechCategories.reduce((sum, c) => sum + (c.items?.length || 0), 0);
+  const perRow = 11;
+  const tileW = 66;
+  const tileH = 66;
+  const gapX = 9;
+  const gapY = 8;
+  const padX = 18;
+
+  let curY = 1366;
+  const techSectionsSvg = safeTechCategories
+    .map((cat) => {
+      const items = cat.items || [];
+      const rows = Math.max(1, Math.ceil(items.length / perRow));
+      const cardH = 36 + rows * tileH + (rows - 1) * gapY + 14;
+      const tilesSvg = items
+        .map((item, idx) => {
+          const col = idx % perRow;
+          const row = Math.floor(idx / perRow);
+          const tx = padX + col * (tileW + gapX);
+          const ty = 36 + row * (tileH + gapY);
+          const fillAttr = item.rootFill ? ` fill="${escapeXml(item.rootFill)}"` : '';
+          return `
+        <g transform="translate(${tx}, ${ty})">
+          <rect x="0.5" y="0.5" width="${tileW - 1}" height="${tileH - 1}" rx="9" fill="#17152c" fill-opacity="0.72" stroke="#2f2c52" stroke-width="0.9"/>
+          <svg x="16" y="8" width="34" height="34" viewBox="${escapeXml(item.viewBox)}"${fillAttr} preserveAspectRatio="xMidYMid meet">${item.inner}</svg>
+          <text x="${tileW / 2}" y="56" class="tech-lbl" text-anchor="middle">${escapeXml(item.name)}</text>
+        </g>`;
+        })
+        .join('');
+
+      const block = `
+    <g transform="translate(24, ${curY})">
+      <rect x="0.5" y="0.5" width="851" height="${cardH - 1}" rx="10" fill="#0f0e1e" fill-opacity="0.78" stroke="#2b2847"/>
+      <text x="18" y="23" class="cat-title">${escapeXml(cat.title)}</text>
+      <text x="834" y="22" class="cat-count" text-anchor="end">${items.length} tech</text>${tilesSvg}
+    </g>`;
+      curY += cardH + 12;
+      return block;
+    })
+    .join('');
+
+  const footerTopY = curY + 8;
+  const totalH = footerTopY + 96;
+
+  // Deterministic rich starfield across the entire unified space canvas
   const starSpecs = [
     [42, 26, 1.4, '#a9fef7', 'st1'], [118, 52, 1.1, '#ffffff', 'st2'], [196, 22, 1.5, '#fe428e', 'st3'],
     [288, 64, 1.2, '#f8d847', 'st1'], [612, 28, 1.4, '#a9fef7', 'st2'], [708, 56, 1.2, '#f8d847', 'st3'],
@@ -967,10 +1013,23 @@ function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountC
     [12, 995, 1.3, '#fe428e', 'st1'], [888, 1020, 1.2, '#a9fef7', 'st2'], [92, 1086, 1.3, '#f8d847', 'st3'],
     [340, 1084, 1.1, '#ffffff', 'st1'], [580, 1086, 1.4, '#fe428e', 'st2'], [810, 1084, 1.2, '#a9fef7', 'st3'],
     [475, 1118, 1.2, '#c7d2fe', 'st1'], [760, 1120, 1.3, '#f8d847', 'st2'], [12, 1210, 1.2, '#a9fef7', 'st3'],
-    [888, 1230, 1.3, '#fe428e', 'st1'], [86, 1316, 1.4, '#ffffff', 'st2'], [265, 1326, 1.2, '#f8d847', 'st3'],
-    [450, 1318, 1.5, '#a9fef7', 'st1'], [652, 1324, 1.3, '#fe428e', 'st2'], [822, 1314, 1.2, '#c7d2fe', 'st3'],
+    [888, 1230, 1.3, '#fe428e', 'st1'], [86, 1304, 1.4, '#ffffff', 'st2'], [265, 1314, 1.2, '#f8d847', 'st3'],
+    [450, 1306, 1.5, '#a9fef7', 'st1'], [652, 1312, 1.3, '#fe428e', 'st2'], [822, 1302, 1.2, '#c7d2fe', 'st3'],
     [665, 348, 1.2, '#a9fef7', 'st1'], [765, 382, 1.4, '#fe428e', 'st2'], [842, 420, 1.1, '#ffffff', 'st3'],
     [792, 512, 1.3, '#f8d847', 'st1'], [720, 588, 1.2, '#a9fef7', 'st2'], [848, 608, 1.1, '#c7d2fe', 'st3'],
+    // Tech stack + footer region stars
+    [12, 1425, 1.2, '#a9fef7', 'st1'], [888, 1455, 1.3, '#fe428e', 'st2'], [140, 1486, 1.1, '#f8d847', 'st3'],
+    [690, 1487, 1.2, '#ffffff', 'st1'], [12, 1595, 1.3, '#fe428e', 'st2'], [888, 1620, 1.2, '#a9fef7', 'st3'],
+    [260, 1686, 1.2, '#c7d2fe', 'st1'], [770, 1686, 1.3, '#f8d847', 'st2'], [12, 1760, 1.2, '#a9fef7', 'st3'],
+    [888, 1790, 1.3, '#fe428e', 'st1'], [430, 1814, 1.1, '#ffffff', 'st2'], [12, 1890, 1.3, '#f8d847', 'st3'],
+    [888, 1920, 1.2, '#a9fef7', 'st1'], [180, 1942, 1.2, '#fe428e', 'st2'], [720, 1942, 1.1, '#c7d2fe', 'st3'],
+    [12, 2025, 1.3, '#a9fef7', 'st1'], [888, 2050, 1.2, '#f8d847', 'st2'], [360, 2070, 1.2, '#ffffff', 'st3'],
+    [12, 2150, 1.2, '#fe428e', 'st1'], [888, 2175, 1.3, '#a9fef7', 'st2'], [590, 2198, 1.2, '#f8d847', 'st3'],
+    [12, 2275, 1.3, '#c7d2fe', 'st1'], [888, 2295, 1.2, '#fe428e', 'st2'],
+    [72, footerTopY + 14, 1.4, '#a9fef7', 'st1'], [188, footerTopY + 22, 1.2, '#fe428e', 'st2'],
+    [325, footerTopY + 12, 1.4, '#f8d847', 'st3'], [470, footerTopY + 16, 1.2, '#ffffff', 'st1'],
+    [615, footerTopY + 20, 1.3, '#a9fef7', 'st2'], [748, footerTopY + 14, 1.4, '#fe428e', 'st3'],
+    [840, footerTopY + 22, 1.2, '#f8d847', 'st1'],
   ];
   const starsSvg = starSpecs
     .map(([cx, cy, r, fill, cls]) => `<circle class="${cls}" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"/>`)
@@ -978,12 +1037,12 @@ function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountC
 
   // Subtle horizontal & vertical tech grid across entire canvas
   const hGrid = [];
-  for (let y = 50; y < 1360; y += 65) {
+  for (let y = 50; y < totalH; y += 65) {
     hGrid.push(`<line x1="0" y1="${y}" x2="900" y2="${y}"/>`);
   }
   const vGrid = [];
   for (let x = 90; x < 900; x += 90) {
-    vGrid.push(`<line x1="${x}" y1="0" x2="${x}" y2="1360"/>`);
+    vGrid.push(`<line x1="${x}" y1="0" x2="${x}" y2="${totalH}"/>`);
   }
 
   // Stats rows (inside 418x195 card)
@@ -1013,7 +1072,7 @@ function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountC
     })
     .join('');
 
-  // Most Used Languages (full-width 852x146 card: 4 cols x 2 rows)
+  // Most Used Languages (full-width 852x142 card: 4 cols x 2 rows)
   const displayedLangs = topLangs.slice(0, 8);
   const totalLangBytes = displayedLangs.reduce((sum, l) => sum + l.size, 0);
   const langBarX = 24;
@@ -1095,12 +1154,15 @@ function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountC
       <circle class="node" cx="642" cy="5.75" r="2.2" fill="#f8d847"/>
     </g>`;
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1360" viewBox="0 0 900 1360" role="img" aria-label="Kevin Rojas - Full Stack Developer Space Dashboard">
+  const wBackBase = totalH - 58;
+  const wFrontBase = totalH - 42;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="${totalH}" viewBox="0 0 900 ${totalH}" role="img" aria-label="Kevin Rojas - Full Stack Developer Space Dashboard">
   <defs>
     <linearGradient id="spaceBg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#0b0a16"/>
-      <stop offset="35%" stop-color="#14122a"/>
-      <stop offset="70%" stop-color="#0f1224"/>
+      <stop offset="30%" stop-color="#14122a"/>
+      <stop offset="65%" stop-color="#0f1224"/>
       <stop offset="100%" stop-color="#131024"/>
     </linearGradient>
     <radialGradient id="nebPink" cx="50%" cy="50%" r="50%">
@@ -1125,14 +1187,14 @@ function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountC
       <stop offset="100%" stop-color="#a9fef7"/>
     </linearGradient>
     <linearGradient id="waveG1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#fe428e" stop-opacity="0.28"/>
-      <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.28"/>
+      <stop offset="0%" stop-color="#fe428e" stop-opacity="0.34"/>
+      <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.34"/>
     </linearGradient>
     <linearGradient id="waveG2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.18"/>
-      <stop offset="50%" stop-color="#fe428e" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#f8d847" stop-opacity="0.18"/>
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#fe428e" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#f8d847" stop-opacity="0.22"/>
     </linearGradient>
     <linearGradient id="divBase" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#fe428e" stop-opacity="0"/>
@@ -1161,7 +1223,7 @@ function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountC
       <stop offset="85%" stop-color="#a9fef7" stop-opacity="0.85"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
     </linearGradient>
-    <clipPath id="outerClip"><rect x="0.5" y="0.5" width="899" height="1359" rx="14"/></clipPath>
+    <clipPath id="outerClip"><rect x="0.5" y="0.5" width="899" height="${totalH - 1}" rx="14"/></clipPath>
     <clipPath id="divClip"><rect x="0" y="4.5" width="852" height="2.5" rx="1.25"/></clipPath>
     <clipPath id="termClip"><rect x="0.5" y="0.5" width="851" height="331" rx="10"/></clipPath>
     <clipPath id="langBarClip"><rect x="${langBarX}" y="${langBarY}" width="${langBarW}" height="${langBarH}" rx="6"/></clipPath>
@@ -1177,6 +1239,10 @@ function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountC
     .b-pink { font: 700 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #fe428e; }
     .b-cyan { font: 700 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #a9fef7; }
     .sec-title { font: 700 16px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #e2e8f0; }
+    .cat-title { font: 700 13px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #a9fef7; }
+    .cat-count { font: 600 10.5px 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; fill: #8b88a8; }
+    .tech-lbl { font: 600 9px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #cbd5e1; }
+    .f-txt { font: 600 13.5px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #e2e8f0; letter-spacing: 0.6px; }
 
     .hdr { font: 600 12px 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; fill: #94a3b8; }
     .status { font: 700 10.5px 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; fill: #56d364; letter-spacing: 1px; }
@@ -1215,6 +1281,7 @@ function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountC
     .st3 { animation: tw 2.7s ease-in-out 0.5s infinite; }
     .meteor1 { animation: sh1 8.5s ease-in infinite; }
     .meteor2 { animation: sh2 11s ease-in 3.5s infinite; }
+    .meteor3 { animation: sh3 13s ease-in 6.5s infinite; }
     .scan { animation: scanM 7.5s linear infinite; }
     .blink { animation: bl 1.1s steps(1) infinite; }
     .led { animation: lp 2.4s ease-in-out infinite; }
@@ -1241,6 +1308,12 @@ function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountC
       96% { transform: translate(840px, 840px); opacity: 0; }
       100% { transform: translate(840px, 840px); opacity: 0; }
     }
+    @keyframes sh3 {
+      0%, 78% { transform: translate(-120px, 1520px); opacity: 0; }
+      82% { opacity: 0.88; }
+      96% { transform: translate(840px, 1680px); opacity: 0; }
+      100% { transform: translate(840px, 1680px); opacity: 0; }
+    }
     @keyframes scanM { 0% { transform: translateY(-50px); } 100% { transform: translateY(340px); } }
     @keyframes bl { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     @keyframes lp { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
@@ -1253,7 +1326,7 @@ function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountC
 
   <g clip-path="url(#outerClip)">
     <!-- Continuous unified space background -->
-    <rect width="900" height="1360" fill="url(#spaceBg)"/>
+    <rect width="900" height="${totalH}" fill="url(#spaceBg)"/>
 
     <!-- Subtle full-canvas tech grid -->
     <g stroke="#ffffff" stroke-opacity="0.025" stroke-width="1">
@@ -1268,6 +1341,10 @@ function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountC
     <g class="orb1"><circle cx="720" cy="820" r="220" fill="url(#nebOrange)"/></g>
     <g class="orb2"><circle cx="195" cy="960" r="220" fill="url(#nebPink)"/></g>
     <g class="orb3"><circle cx="715" cy="1210" r="230" fill="url(#nebCyan)"/></g>
+    <g class="orb1"><circle cx="190" cy="1560" r="240" fill="url(#nebViolet)"/></g>
+    <g class="orb2"><circle cx="735" cy="1860" r="240" fill="url(#nebPink)"/></g>
+    <g class="orb3"><circle cx="220" cy="2160" r="230" fill="url(#nebCyan)"/></g>
+    <g class="orb1"><circle cx="710" cy="${totalH - 70}" r="220" fill="url(#nebViolet)"/></g>
 
     <!-- Continuous starfield across the whole canvas -->
     ${starsSvg}
@@ -1280,6 +1357,10 @@ function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountC
     <g class="meteor2">
       <line x1="0" y1="0" x2="72" y2="12" stroke="url(#meteorG)" stroke-width="1.4" stroke-linecap="round"/>
       <circle cx="72" cy="12" r="1.6" fill="#ffffff"/>
+    </g>
+    <g class="meteor3">
+      <line x1="0" y1="0" x2="74" y2="13" stroke="url(#meteorG)" stroke-width="1.4" stroke-linecap="round"/>
+      <circle cx="74" cy="13" r="1.6" fill="#ffffff"/>
     </g>
 
     <!-- ==================== 1. HERO + BIO ==================== -->
@@ -1408,16 +1489,24 @@ function renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountC
       ${trophiesSvg}
     </g>
 
-    <!-- Bottom flowing cosmic waves -->
+    ${dividerAt(1312, 'div-beam2')}
+
+    <!-- ==================== 5. TECH STACK (67 ICONS) ==================== -->
+    <text x="26" y="1350" class="sec-title">🚀  Algunas herramientas que he aprendido</text>
+    <text x="874" y="1349" class="c-footer" text-anchor="end">${totalTechCount} tecnologías · ${safeTechCategories.length} categorías</text>
+    ${techSectionsSvg}
+
+    <!-- ==================== 6. ANIMATED COSMIC FOOTER ==================== -->
     <g class="w-back">
-      <path d="M0,1322 C150,1298 300,1346 450,1322 C600,1298 750,1346 900,1322 C1050,1298 1200,1346 1350,1322 C1500,1298 1650,1346 1800,1322 L1800,1360 L0,1360 Z" fill="url(#waveG2)"/>
+      <path d="M0,${wBackBase} C150,${wBackBase - 26} 300,${wBackBase + 26} 450,${wBackBase} C600,${wBackBase - 26} 750,${wBackBase + 26} 900,${wBackBase} C1050,${wBackBase - 26} 1200,${wBackBase + 26} 1350,${wBackBase} C1500,${wBackBase - 26} 1650,${wBackBase + 26} 1800,${wBackBase} L1800,${totalH} L0,${totalH} Z" fill="url(#waveG2)"/>
     </g>
     <g class="w-front">
-      <path d="M0,1334 C150,1354 300,1314 450,1334 C600,1354 750,1314 900,1334 C1050,1354 1200,1314 1350,1334 C1500,1354 1650,1314 1800,1334 L1800,1360 L0,1360 Z" fill="url(#waveG1)"/>
+      <path d="M0,${wFrontBase} C150,${wFrontBase + 22} 300,${wFrontBase - 22} 450,${wFrontBase} C600,${wFrontBase + 22} 750,${wFrontBase - 22} 900,${wFrontBase} C1050,${wFrontBase + 22} 1200,${wFrontBase - 22} 1350,${wFrontBase} C1500,${wFrontBase + 22} 1650,${wFrontBase - 22} 1800,${wFrontBase} L1800,${totalH} L0,${totalH} Z" fill="url(#waveG1)"/>
     </g>
+    <text x="450" y="${totalH - 36}" class="f-txt" text-anchor="middle">✨ Gracias por visitar mi perfil · ¡Construyamos algo increíble juntos! ✨</text>
   </g>
 
-  <rect x="0.5" y="0.5" width="899" height="1359" rx="14" fill="none" stroke="#2b2847"/>
+  <rect x="0.5" y="0.5" width="899" height="${totalH - 1}" rx="14" fill="none" stroke="#2b2847"/>
 </svg>
 `;
 }
@@ -1510,13 +1599,14 @@ async function main() {
     : 1;
 
   const trophies = buildTrophies(totals, streaks, topLangs.length, yearsExp);
+  const techCategories = JSON.parse(await readFile(resolve('.github/scripts/tech-icons.json'), 'utf8'));
 
   const statsSvg = renderStatsSvg(totals, accountStats.length, includesPrivate);
   const streakSvg = renderStreakSvg(streaks);
   const topLangsSvg = renderTopLangsSvg(topLangs, accountStats.length, includesPrivate);
   const trophies1Svg = renderTrophyGroupSvg(trophies.slice(0, 3), 'GitHub Trophies Row 1');
   const trophies2Svg = renderTrophyGroupSvg(trophies.slice(3, 6), 'GitHub Trophies Row 2');
-  const dashboardSvg = renderProfileDashboardSvg(totals, streaks, topLangs, trophies, accountStats.length, includesPrivate);
+  const dashboardSvg = renderProfileDashboardSvg(totals, streaks, topLangs, trophies, techCategories, accountStats.length, includesPrivate);
 
   const statsPath = resolve('assets/stats-card.svg');
   const streakPath = resolve('assets/streak-card.svg');

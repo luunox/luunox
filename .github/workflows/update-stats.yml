@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - '.github/scripts/update-stats.mjs'
+      - '.github/scripts/tech-icons.json'
       - '.github/workflows/update-stats.yml'
 
 permissions:
