@@ -1,9 +1,5 @@
 <p align="center">
-  <picture><img src="./assets/hero-banner.svg" alt="Kevin Rojas - Full Stack Developer" width="100%" /></picture>
-</p>
-
-<p align="center">
-  <picture><img src="./assets/bio-card.svg" alt="Bio de Kevin Rojas" width="100%" /></picture>
+  <picture><img src="./assets/profile-dashboard.svg" alt="Kevin Rojas - Full Stack Developer" width="100%" /></picture>
 </p>
 
 <h3 align="center">Conectemos y chateemos 💬</h3>
@@ -15,37 +11,6 @@
 
 <p align="center">
   <picture><img src="https://komarev.com/ghpvc/?username=luunox&label=VISTAS+DEL+PERFIL&color=fe428e&style=for-the-badge" alt="Vistas del perfil" /></picture>
-</p>
-
-<p align="center">
-  <picture><img src="./assets/divider-tech.svg" alt="" width="100%" /></picture>
-</p>
-
-<h2> 👨🏻‍💻 &nbsp;Un pequeño resumen de mi y mis intereses</h2>
-
-<p align="center">
-  <picture><img src="./assets/about-terminal.svg" alt="Resumen de Kevin Rojas" width="100%" /></picture>
-</p>
-
-<p align="center">
-  <picture><img src="./assets/divider-tech.svg" alt="" width="100%" /></picture>
-</p>
-
-<h2> 📊 &nbsp;Un poco de mis estadísticas</h2>
-<p align="center">
-  <picture><img src="./assets/stats-card.svg" alt="stats" width="418" /></picture>
-  <picture><img src="./assets/streak-card.svg" alt="luunox" width="418" /></picture>
-  <picture><img src="./assets/top-langs-card.svg" alt="Most Used Languages" width="418" /></picture>
-</p>
-
-<p align="center">
-  <picture><img src="./assets/divider-tech.svg" alt="" width="100%" /></picture>
-</p>
-
-<h2> 🏆 &nbsp;GitHub Trophies</h2>
-<p align="center">
-  <picture><img src="./assets/trophies-1.svg" alt="GitHub Trophies" width="418" /></picture>
-  <picture><img src="./assets/trophies-2.svg" alt="GitHub Trophies" width="418" /></picture>
 </p>
 
 <p align="center">
