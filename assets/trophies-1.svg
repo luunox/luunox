@@ -61,9 +61,9 @@
     </g>
 
     <text x="78.5" y="110" class="t-sub" text-anchor="middle">Ultra Committer</text>
-    <text x="78.5" y="129" class="t-val" text-anchor="middle">679</text>
+    <text x="78.5" y="129" class="t-val" text-anchor="middle">680</text>
     <rect x="18" y="142" width="121" height="6" rx="3" fill="#2b2847"/>
-    <rect x="18" y="142" width="43" height="6" rx="3" fill="#a9fef7"/>
+    <rect x="18" y="142" width="44" height="6" rx="3" fill="#a9fef7"/>
   </g>
   <g transform="translate(169, 0)">
     <g clip-path="url(#tc1)">
@@ -123,7 +123,7 @@
     </g>
 
     <text x="78.5" y="110" class="t-sub" text-anchor="middle">Active Builder</text>
-    <text x="78.5" y="129" class="t-val" text-anchor="middle">855</text>
+    <text x="78.5" y="129" class="t-val" text-anchor="middle">856</text>
     <rect x="18" y="142" width="121" height="6" rx="3" fill="#2b2847"/>
     <rect x="18" y="142" width="38" height="6" rx="3" fill="#a9fef7"/>
   </g>

@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="2440" viewBox="0 0 900 2440" role="img" aria-label="Kevin Rojas - Full Stack Developer Space Dashboard">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="2178" viewBox="0 0 900 2178" role="img" aria-label="Kevin Rojas - Profile Dashboard">
   <defs>
-    <linearGradient id="spaceBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b0a16"/>
-      <stop offset="30%" stop-color="#14122a"/>
-      <stop offset="65%" stop-color="#0f1224"/>
+    <linearGradient id="spaceBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#100f22"/>
+      <stop offset="18%" stop-color="#14122a"/>
+      <stop offset="62%" stop-color="#0f1224"/>
       <stop offset="100%" stop-color="#131024"/>
     </linearGradient>
     <radialGradient id="nebPink" cx="50%" cy="50%" r="50%">
@@ -22,11 +22,6 @@
       <stop offset="0%" stop-color="#fb8c00" stop-opacity="0.20"/>
       <stop offset="100%" stop-color="#fb8c00" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#fe428e"/>
-      <stop offset="50%" stop-color="#f8d847"/>
-      <stop offset="100%" stop-color="#a9fef7"/>
-    </linearGradient>
     <linearGradient id="waveG1" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#fe428e" stop-opacity="0.34"/>
       <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.38"/>
@@ -64,21 +59,15 @@
       <stop offset="85%" stop-color="#a9fef7" stop-opacity="0.85"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
     </linearGradient>
-    <clipPath id="outerClip"><rect x="0.5" y="0.5" width="899" height="2439" rx="14"/></clipPath>
+    <clipPath id="outerClip">
+      <path d="M0.5,0 H899.5 V2163.5 A14,14 0 0 1 885.5,2177.5 H14.5 A14,14 0 0 1 0.5,2163.5 Z"/>
+    </clipPath>
     <clipPath id="divClip"><rect x="0" y="4.5" width="852" height="2.5" rx="1.25"/></clipPath>
     <clipPath id="termClip"><rect x="0.5" y="0.5" width="851" height="331" rx="10"/></clipPath>
     <clipPath id="langBarClip"><rect x="24" y="48" width="804" height="12" rx="6"/></clipPath>
   </defs>
 
   <style>
-    .greeting { font: 600 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #a9fef7; letter-spacing: 2.5px; text-transform: uppercase; }
-    .hero-name { font: 800 39px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: url(#titleGrad); }
-    .hero-role { font: 500 16px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #e2e8f0; }
-    .pill-txt { font: 600 11.5px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #cbd5e1; }
-    .bio { font: 400 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #dbe4f0; }
-    .b-hi { font: 700 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #ffffff; }
-    .b-pink { font: 700 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #fe428e; }
-    .b-cyan { font: 700 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #a9fef7; }
     .sec-title { font: 700 16px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #e2e8f0; }
     .cat-title { font: 700 13px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #a9fef7; }
     .cat-count { font: 600 10.5px 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; fill: #8b88a8; }
@@ -120,8 +109,7 @@
     .st1 { animation: tw 3.0s ease-in-out infinite; }
     .st2 { animation: tw 4.2s ease-in-out 1.1s infinite; }
     .st3 { animation: tw 2.7s ease-in-out 0.5s infinite; }
-    .meteor1 { animation: sh1 8.5s ease-in infinite; }
-    .meteor2 { animation: sh2 11s ease-in 3.5s infinite; }
+    .meteor2 { animation: sh2 11s ease-in 2.5s infinite; }
     .meteor3 { animation: sh3 13s ease-in 6.5s infinite; }
     .scan { animation: scanM 7.5s linear infinite; }
     .blink { animation: bl 1.1s steps(1) infinite; }
@@ -137,23 +125,17 @@
     @keyframes f2 { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(-52px, -22px); } }
     @keyframes f3 { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(32px, -26px); } }
     @keyframes tw { 0%, 100% { opacity: 0.16; } 50% { opacity: 0.95; } }
-    @keyframes sh1 {
-      0%, 74% { transform: translate(-120px, 20px); opacity: 0; }
-      78% { opacity: 0.92; }
-      94% { transform: translate(820px, 180px); opacity: 0; }
-      100% { transform: translate(820px, 180px); opacity: 0; }
-    }
     @keyframes sh2 {
-      0%, 76% { transform: translate(-120px, 680px); opacity: 0; }
+      0%, 76% { transform: translate(-120px, 420px); opacity: 0; }
       80% { opacity: 0.9; }
-      96% { transform: translate(840px, 840px); opacity: 0; }
-      100% { transform: translate(840px, 840px); opacity: 0; }
+      96% { transform: translate(840px, 580px); opacity: 0; }
+      100% { transform: translate(840px, 580px); opacity: 0; }
     }
     @keyframes sh3 {
-      0%, 78% { transform: translate(-120px, 1520px); opacity: 0; }
+      0%, 78% { transform: translate(-120px, 1260px); opacity: 0; }
       82% { opacity: 0.88; }
-      96% { transform: translate(840px, 1680px); opacity: 0; }
-      100% { transform: translate(840px, 1680px); opacity: 0; }
+      96% { transform: translate(840px, 1420px); opacity: 0; }
+      100% { transform: translate(840px, 1420px); opacity: 0; }
     }
     @keyframes scanM { 0% { transform: translateY(-50px); } 100% { transform: translateY(340px); } }
     @keyframes bl { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
@@ -167,117 +149,99 @@
 
   <g clip-path="url(#outerClip)">
     <!-- Continuous unified space background -->
-    <rect width="900" height="2440" fill="url(#spaceBg)"/>
+    <rect width="900" height="2178" fill="url(#spaceBg)"/>
 
     <!-- Subtle full-canvas tech grid -->
     <g stroke="#ffffff" stroke-opacity="0.025" stroke-width="1">
-      <line x1="0" y1="50" x2="900" y2="50"/><line x1="0" y1="115" x2="900" y2="115"/><line x1="0" y1="180" x2="900" y2="180"/><line x1="0" y1="245" x2="900" y2="245"/><line x1="0" y1="310" x2="900" y2="310"/><line x1="0" y1="375" x2="900" y2="375"/><line x1="0" y1="440" x2="900" y2="440"/><line x1="0" y1="505" x2="900" y2="505"/><line x1="0" y1="570" x2="900" y2="570"/><line x1="0" y1="635" x2="900" y2="635"/><line x1="0" y1="700" x2="900" y2="700"/><line x1="0" y1="765" x2="900" y2="765"/><line x1="0" y1="830" x2="900" y2="830"/><line x1="0" y1="895" x2="900" y2="895"/><line x1="0" y1="960" x2="900" y2="960"/><line x1="0" y1="1025" x2="900" y2="1025"/><line x1="0" y1="1090" x2="900" y2="1090"/><line x1="0" y1="1155" x2="900" y2="1155"/><line x1="0" y1="1220" x2="900" y2="1220"/><line x1="0" y1="1285" x2="900" y2="1285"/><line x1="0" y1="1350" x2="900" y2="1350"/><line x1="0" y1="1415" x2="900" y2="1415"/><line x1="0" y1="1480" x2="900" y2="1480"/><line x1="0" y1="1545" x2="900" y2="1545"/><line x1="0" y1="1610" x2="900" y2="1610"/><line x1="0" y1="1675" x2="900" y2="1675"/><line x1="0" y1="1740" x2="900" y2="1740"/><line x1="0" y1="1805" x2="900" y2="1805"/><line x1="0" y1="1870" x2="900" y2="1870"/><line x1="0" y1="1935" x2="900" y2="1935"/><line x1="0" y1="2000" x2="900" y2="2000"/><line x1="0" y1="2065" x2="900" y2="2065"/><line x1="0" y1="2130" x2="900" y2="2130"/><line x1="0" y1="2195" x2="900" y2="2195"/><line x1="0" y1="2260" x2="900" y2="2260"/><line x1="0" y1="2325" x2="900" y2="2325"/><line x1="0" y1="2390" x2="900" y2="2390"/>
-      <line x1="90" y1="0" x2="90" y2="2440"/><line x1="180" y1="0" x2="180" y2="2440"/><line x1="270" y1="0" x2="270" y2="2440"/><line x1="360" y1="0" x2="360" y2="2440"/><line x1="450" y1="0" x2="450" y2="2440"/><line x1="540" y1="0" x2="540" y2="2440"/><line x1="630" y1="0" x2="630" y2="2440"/><line x1="720" y1="0" x2="720" y2="2440"/><line x1="810" y1="0" x2="810" y2="2440"/>
+      <line x1="0" y1="55" x2="900" y2="55"/><line x1="0" y1="120" x2="900" y2="120"/><line x1="0" y1="185" x2="900" y2="185"/><line x1="0" y1="250" x2="900" y2="250"/><line x1="0" y1="315" x2="900" y2="315"/><line x1="0" y1="380" x2="900" y2="380"/><line x1="0" y1="445" x2="900" y2="445"/><line x1="0" y1="510" x2="900" y2="510"/><line x1="0" y1="575" x2="900" y2="575"/><line x1="0" y1="640" x2="900" y2="640"/><line x1="0" y1="705" x2="900" y2="705"/><line x1="0" y1="770" x2="900" y2="770"/><line x1="0" y1="835" x2="900" y2="835"/><line x1="0" y1="900" x2="900" y2="900"/><line x1="0" y1="965" x2="900" y2="965"/><line x1="0" y1="1030" x2="900" y2="1030"/><line x1="0" y1="1095" x2="900" y2="1095"/><line x1="0" y1="1160" x2="900" y2="1160"/><line x1="0" y1="1225" x2="900" y2="1225"/><line x1="0" y1="1290" x2="900" y2="1290"/><line x1="0" y1="1355" x2="900" y2="1355"/><line x1="0" y1="1420" x2="900" y2="1420"/><line x1="0" y1="1485" x2="900" y2="1485"/><line x1="0" y1="1550" x2="900" y2="1550"/><line x1="0" y1="1615" x2="900" y2="1615"/><line x1="0" y1="1680" x2="900" y2="1680"/><line x1="0" y1="1745" x2="900" y2="1745"/><line x1="0" y1="1810" x2="900" y2="1810"/><line x1="0" y1="1875" x2="900" y2="1875"/><line x1="0" y1="1940" x2="900" y2="1940"/><line x1="0" y1="2005" x2="900" y2="2005"/><line x1="0" y1="2070" x2="900" y2="2070"/><line x1="0" y1="2135" x2="900" y2="2135"/>
+      <line x1="90" y1="0" x2="90" y2="2178"/><line x1="180" y1="0" x2="180" y2="2178"/><line x1="270" y1="0" x2="270" y2="2178"/><line x1="360" y1="0" x2="360" y2="2178"/><line x1="450" y1="0" x2="450" y2="2178"/><line x1="540" y1="0" x2="540" y2="2178"/><line x1="630" y1="0" x2="630" y2="2178"/><line x1="720" y1="0" x2="720" y2="2178"/><line x1="810" y1="0" x2="810" y2="2178"/>
     </g>
 
-    <!-- Drifting cosmic nebulas throughout the entire dashboard -->
-    <g class="orb1"><circle cx="165" cy="95" r="220" fill="url(#nebPink)"/></g>
-    <g class="orb2"><circle cx="745" cy="145" r="230" fill="url(#nebCyan)"/></g>
-    <g class="orb3"><circle cx="210" cy="520" r="230" fill="url(#nebViolet)"/></g>
-    <g class="orb1"><circle cx="720" cy="820" r="220" fill="url(#nebOrange)"/></g>
-    <g class="orb2"><circle cx="195" cy="960" r="220" fill="url(#nebPink)"/></g>
-    <g class="orb3"><circle cx="715" cy="1210" r="230" fill="url(#nebCyan)"/></g>
-    <g class="orb1"><circle cx="190" cy="1560" r="240" fill="url(#nebViolet)"/></g>
-    <g class="orb2"><circle cx="735" cy="1860" r="240" fill="url(#nebPink)"/></g>
-    <g class="orb3"><circle cx="220" cy="2160" r="230" fill="url(#nebCyan)"/></g>
-    <g class="orb1"><circle cx="710" cy="2370" r="220" fill="url(#nebViolet)"/></g>
+    <!-- Drifting cosmic nebulas throughout the lower dashboard -->
+    <g class="orb3"><circle cx="210" cy="275" r="220" fill="url(#nebViolet)"/></g>
+    <g class="orb1"><circle cx="720" cy="560" r="220" fill="url(#nebOrange)"/></g>
+    <g class="orb2"><circle cx="195" cy="700" r="220" fill="url(#nebPink)"/></g>
+    <g class="orb3"><circle cx="715" cy="950" r="230" fill="url(#nebCyan)"/></g>
+    <g class="orb1"><circle cx="190" cy="1300" r="240" fill="url(#nebViolet)"/></g>
+    <g class="orb2"><circle cx="735" cy="1600" r="240" fill="url(#nebPink)"/></g>
+    <g class="orb3"><circle cx="220" cy="1900" r="230" fill="url(#nebCyan)"/></g>
+    <g class="orb1"><circle cx="710" cy="2108" r="220" fill="url(#nebViolet)"/></g>
 
     <!-- Continuous starfield across the whole canvas -->
-    <circle class="st1" cx="42" cy="26" r="1.4" fill="#a9fef7"/>
-    <circle class="st2" cx="118" cy="52" r="1.1" fill="#ffffff"/>
-    <circle class="st3" cx="196" cy="22" r="1.5" fill="#fe428e"/>
-    <circle class="st1" cx="288" cy="64" r="1.2" fill="#f8d847"/>
-    <circle class="st2" cx="612" cy="28" r="1.4" fill="#a9fef7"/>
-    <circle class="st3" cx="708" cy="56" r="1.2" fill="#f8d847"/>
-    <circle class="st1" cx="814" cy="30" r="1.8" fill="#fe428e"/>
-    <circle class="st2" cx="864" cy="88" r="1.2" fill="#ffffff"/>
-    <circle class="st3" cx="58" cy="152" r="1.3" fill="#f8d847"/>
-    <circle class="st1" cx="842" cy="168" r="1.5" fill="#a9fef7"/>
-    <circle class="st2" cx="114" cy="244" r="1.2" fill="#c7d2fe"/>
-    <circle class="st3" cx="784" cy="248" r="1.3" fill="#fe428e"/>
-    <circle class="st1" cx="34" cy="286" r="1.4" fill="#a9fef7"/>
-    <circle class="st2" cx="254" cy="282" r="1.1" fill="#ffffff"/>
-    <circle class="st3" cx="642" cy="284" r="1.3" fill="#f8d847"/>
-    <circle class="st1" cx="872" cy="290" r="1.2" fill="#a9fef7"/>
-    <circle class="st2" cx="14" cy="380" r="1.1" fill="#fe428e"/>
-    <circle class="st3" cx="886" cy="445" r="1.3" fill="#c7d2fe"/>
-    <circle class="st1" cx="12" cy="540" r="1.2" fill="#f8d847"/>
-    <circle class="st2" cx="888" cy="590" r="1.1" fill="#a9fef7"/>
-    <circle class="st3" cx="65" cy="654" r="1.3" fill="#ffffff"/>
-    <circle class="st1" cx="290" cy="650" r="1.2" fill="#fe428e"/>
-    <circle class="st2" cx="598" cy="652" r="1.4" fill="#a9fef7"/>
-    <circle class="st3" cx="832" cy="656" r="1.2" fill="#f8d847"/>
-    <circle class="st1" cx="450" cy="692" r="1.2" fill="#c7d2fe"/>
-    <circle class="st2" cx="796" cy="688" r="1.4" fill="#fe428e"/>
-    <circle class="st3" cx="446" cy="785" r="1.2" fill="#a9fef7"/>
-    <circle class="st1" cx="450" cy="862" r="1.1" fill="#f8d847"/>
-    <circle class="st2" cx="12" cy="795" r="1.2" fill="#ffffff"/>
-    <circle class="st3" cx="888" cy="820" r="1.3" fill="#fe428e"/>
-    <circle class="st1" cx="130" cy="912" r="1.2" fill="#a9fef7"/>
-    <circle class="st2" cx="452" cy="910" r="1.3" fill="#f8d847"/>
-    <circle class="st3" cx="762" cy="912" r="1.1" fill="#c7d2fe"/>
-    <circle class="st1" cx="12" cy="995" r="1.3" fill="#fe428e"/>
-    <circle class="st2" cx="888" cy="1020" r="1.2" fill="#a9fef7"/>
-    <circle class="st3" cx="92" cy="1086" r="1.3" fill="#f8d847"/>
-    <circle class="st1" cx="340" cy="1084" r="1.1" fill="#ffffff"/>
-    <circle class="st2" cx="580" cy="1086" r="1.4" fill="#fe428e"/>
-    <circle class="st3" cx="810" cy="1084" r="1.2" fill="#a9fef7"/>
-    <circle class="st1" cx="475" cy="1118" r="1.2" fill="#c7d2fe"/>
-    <circle class="st2" cx="760" cy="1120" r="1.3" fill="#f8d847"/>
-    <circle class="st3" cx="12" cy="1210" r="1.2" fill="#a9fef7"/>
-    <circle class="st1" cx="888" cy="1230" r="1.3" fill="#fe428e"/>
-    <circle class="st2" cx="86" cy="1304" r="1.4" fill="#ffffff"/>
-    <circle class="st3" cx="265" cy="1314" r="1.2" fill="#f8d847"/>
-    <circle class="st1" cx="450" cy="1306" r="1.5" fill="#a9fef7"/>
-    <circle class="st2" cx="652" cy="1312" r="1.3" fill="#fe428e"/>
-    <circle class="st3" cx="822" cy="1302" r="1.2" fill="#c7d2fe"/>
-    <circle class="st1" cx="665" cy="348" r="1.2" fill="#a9fef7"/>
-    <circle class="st2" cx="765" cy="382" r="1.4" fill="#fe428e"/>
-    <circle class="st3" cx="842" cy="420" r="1.1" fill="#ffffff"/>
-    <circle class="st1" cx="792" cy="512" r="1.3" fill="#f8d847"/>
-    <circle class="st2" cx="720" cy="588" r="1.2" fill="#a9fef7"/>
-    <circle class="st3" cx="848" cy="608" r="1.1" fill="#c7d2fe"/>
-    <circle class="st1" cx="12" cy="1425" r="1.2" fill="#a9fef7"/>
-    <circle class="st2" cx="888" cy="1455" r="1.3" fill="#fe428e"/>
-    <circle class="st3" cx="140" cy="1486" r="1.1" fill="#f8d847"/>
-    <circle class="st1" cx="690" cy="1487" r="1.2" fill="#ffffff"/>
-    <circle class="st2" cx="12" cy="1595" r="1.3" fill="#fe428e"/>
-    <circle class="st3" cx="888" cy="1620" r="1.2" fill="#a9fef7"/>
-    <circle class="st1" cx="260" cy="1686" r="1.2" fill="#c7d2fe"/>
-    <circle class="st2" cx="770" cy="1686" r="1.3" fill="#f8d847"/>
-    <circle class="st3" cx="12" cy="1760" r="1.2" fill="#a9fef7"/>
-    <circle class="st1" cx="888" cy="1790" r="1.3" fill="#fe428e"/>
-    <circle class="st2" cx="430" cy="1814" r="1.1" fill="#ffffff"/>
-    <circle class="st3" cx="12" cy="1890" r="1.3" fill="#f8d847"/>
-    <circle class="st1" cx="888" cy="1920" r="1.2" fill="#a9fef7"/>
-    <circle class="st2" cx="180" cy="1942" r="1.2" fill="#fe428e"/>
-    <circle class="st3" cx="720" cy="1942" r="1.1" fill="#c7d2fe"/>
-    <circle class="st1" cx="12" cy="2025" r="1.3" fill="#a9fef7"/>
-    <circle class="st2" cx="888" cy="2050" r="1.2" fill="#f8d847"/>
-    <circle class="st3" cx="360" cy="2070" r="1.2" fill="#ffffff"/>
-    <circle class="st1" cx="12" cy="2150" r="1.2" fill="#fe428e"/>
-    <circle class="st2" cx="888" cy="2175" r="1.3" fill="#a9fef7"/>
-    <circle class="st3" cx="590" cy="2198" r="1.2" fill="#f8d847"/>
-    <circle class="st1" cx="12" cy="2275" r="1.3" fill="#c7d2fe"/>
-    <circle class="st2" cx="888" cy="2295" r="1.2" fill="#fe428e"/>
-    <circle class="st1" cx="72" cy="2358" r="1.4" fill="#a9fef7"/>
-    <circle class="st2" cx="188" cy="2366" r="1.2" fill="#fe428e"/>
-    <circle class="st3" cx="325" cy="2356" r="1.4" fill="#f8d847"/>
-    <circle class="st1" cx="470" cy="2360" r="1.2" fill="#ffffff"/>
-    <circle class="st2" cx="615" cy="2364" r="1.3" fill="#a9fef7"/>
-    <circle class="st3" cx="748" cy="2358" r="1.4" fill="#fe428e"/>
-    <circle class="st1" cx="840" cy="2366" r="1.2" fill="#f8d847"/>
+    <circle class="st1" cx="34" cy="24" r="1.4" fill="#a9fef7"/>
+    <circle class="st2" cx="254" cy="20" r="1.1" fill="#ffffff"/>
+    <circle class="st3" cx="642" cy="22" r="1.3" fill="#f8d847"/>
+    <circle class="st1" cx="872" cy="28" r="1.2" fill="#a9fef7"/>
+    <circle class="st2" cx="14" cy="118" r="1.1" fill="#fe428e"/>
+    <circle class="st3" cx="886" cy="183" r="1.3" fill="#c7d2fe"/>
+    <circle class="st1" cx="12" cy="278" r="1.2" fill="#f8d847"/>
+    <circle class="st2" cx="888" cy="328" r="1.1" fill="#a9fef7"/>
+    <circle class="st3" cx="65" cy="392" r="1.3" fill="#ffffff"/>
+    <circle class="st1" cx="290" cy="388" r="1.2" fill="#fe428e"/>
+    <circle class="st2" cx="598" cy="390" r="1.4" fill="#a9fef7"/>
+    <circle class="st3" cx="832" cy="394" r="1.2" fill="#f8d847"/>
+    <circle class="st1" cx="450" cy="430" r="1.2" fill="#c7d2fe"/>
+    <circle class="st2" cx="796" cy="426" r="1.4" fill="#fe428e"/>
+    <circle class="st3" cx="446" cy="523" r="1.2" fill="#a9fef7"/>
+    <circle class="st1" cx="450" cy="600" r="1.1" fill="#f8d847"/>
+    <circle class="st2" cx="12" cy="533" r="1.2" fill="#ffffff"/>
+    <circle class="st3" cx="888" cy="558" r="1.3" fill="#fe428e"/>
+    <circle class="st1" cx="130" cy="650" r="1.2" fill="#a9fef7"/>
+    <circle class="st2" cx="452" cy="648" r="1.3" fill="#f8d847"/>
+    <circle class="st3" cx="762" cy="650" r="1.1" fill="#c7d2fe"/>
+    <circle class="st1" cx="12" cy="733" r="1.3" fill="#fe428e"/>
+    <circle class="st2" cx="888" cy="758" r="1.2" fill="#a9fef7"/>
+    <circle class="st3" cx="92" cy="824" r="1.3" fill="#f8d847"/>
+    <circle class="st1" cx="340" cy="822" r="1.1" fill="#ffffff"/>
+    <circle class="st2" cx="580" cy="824" r="1.4" fill="#fe428e"/>
+    <circle class="st3" cx="810" cy="822" r="1.2" fill="#a9fef7"/>
+    <circle class="st1" cx="475" cy="856" r="1.2" fill="#c7d2fe"/>
+    <circle class="st2" cx="760" cy="858" r="1.3" fill="#f8d847"/>
+    <circle class="st3" cx="12" cy="948" r="1.2" fill="#a9fef7"/>
+    <circle class="st1" cx="888" cy="968" r="1.3" fill="#fe428e"/>
+    <circle class="st2" cx="86" cy="1042" r="1.4" fill="#ffffff"/>
+    <circle class="st3" cx="265" cy="1052" r="1.2" fill="#f8d847"/>
+    <circle class="st1" cx="450" cy="1044" r="1.5" fill="#a9fef7"/>
+    <circle class="st2" cx="652" cy="1050" r="1.3" fill="#fe428e"/>
+    <circle class="st3" cx="822" cy="1040" r="1.2" fill="#c7d2fe"/>
+    <circle class="st1" cx="665" cy="86" r="1.2" fill="#a9fef7"/>
+    <circle class="st2" cx="765" cy="120" r="1.4" fill="#fe428e"/>
+    <circle class="st3" cx="842" cy="158" r="1.1" fill="#ffffff"/>
+    <circle class="st1" cx="792" cy="250" r="1.3" fill="#f8d847"/>
+    <circle class="st2" cx="720" cy="326" r="1.2" fill="#a9fef7"/>
+    <circle class="st3" cx="848" cy="346" r="1.1" fill="#c7d2fe"/>
+    <circle class="st1" cx="12" cy="1163" r="1.2" fill="#a9fef7"/>
+    <circle class="st2" cx="888" cy="1193" r="1.3" fill="#fe428e"/>
+    <circle class="st3" cx="140" cy="1224" r="1.1" fill="#f8d847"/>
+    <circle class="st1" cx="690" cy="1225" r="1.2" fill="#ffffff"/>
+    <circle class="st2" cx="12" cy="1333" r="1.3" fill="#fe428e"/>
+    <circle class="st3" cx="888" cy="1358" r="1.2" fill="#a9fef7"/>
+    <circle class="st1" cx="260" cy="1424" r="1.2" fill="#c7d2fe"/>
+    <circle class="st2" cx="770" cy="1424" r="1.3" fill="#f8d847"/>
+    <circle class="st3" cx="12" cy="1498" r="1.2" fill="#a9fef7"/>
+    <circle class="st1" cx="888" cy="1528" r="1.3" fill="#fe428e"/>
+    <circle class="st2" cx="430" cy="1552" r="1.1" fill="#ffffff"/>
+    <circle class="st3" cx="12" cy="1628" r="1.3" fill="#f8d847"/>
+    <circle class="st1" cx="888" cy="1658" r="1.2" fill="#a9fef7"/>
+    <circle class="st2" cx="180" cy="1680" r="1.2" fill="#fe428e"/>
+    <circle class="st3" cx="720" cy="1680" r="1.1" fill="#c7d2fe"/>
+    <circle class="st1" cx="12" cy="1763" r="1.3" fill="#a9fef7"/>
+    <circle class="st2" cx="888" cy="1788" r="1.2" fill="#f8d847"/>
+    <circle class="st3" cx="360" cy="1808" r="1.2" fill="#ffffff"/>
+    <circle class="st1" cx="12" cy="1888" r="1.2" fill="#fe428e"/>
+    <circle class="st2" cx="888" cy="1913" r="1.3" fill="#a9fef7"/>
+    <circle class="st3" cx="590" cy="1936" r="1.2" fill="#f8d847"/>
+    <circle class="st1" cx="12" cy="2013" r="1.3" fill="#c7d2fe"/>
+    <circle class="st2" cx="888" cy="2033" r="1.2" fill="#fe428e"/>
+    <circle class="st1" cx="72" cy="2096" r="1.4" fill="#a9fef7"/>
+    <circle class="st2" cx="188" cy="2104" r="1.2" fill="#fe428e"/>
+    <circle class="st3" cx="325" cy="2094" r="1.4" fill="#f8d847"/>
+    <circle class="st1" cx="470" cy="2098" r="1.2" fill="#ffffff"/>
+    <circle class="st2" cx="615" cy="2102" r="1.3" fill="#a9fef7"/>
+    <circle class="st3" cx="748" cy="2096" r="1.4" fill="#fe428e"/>
+    <circle class="st1" cx="840" cy="2104" r="1.2" fill="#f8d847"/>
 
     <!-- Shooting stars -->
-    <g class="meteor1">
-      <line x1="0" y1="0" x2="78" y2="14" stroke="url(#meteorG)" stroke-width="1.5" stroke-linecap="round"/>
-      <circle cx="78" cy="14" r="1.8" fill="#ffffff"/>
-    </g>
     <g class="meteor2">
       <line x1="0" y1="0" x2="72" y2="12" stroke="url(#meteorG)" stroke-width="1.4" stroke-linecap="round"/>
       <circle cx="72" cy="12" r="1.6" fill="#ffffff"/>
@@ -287,32 +251,8 @@
       <circle cx="74" cy="13" r="1.6" fill="#ffffff"/>
     </g>
 
-    <!-- ==================== 1. HERO + BIO ==================== -->
-    <text x="450" y="48" class="greeting" text-anchor="middle">¡Hola! Bienvenido a mi perfil</text>
-    <text x="450" y="94" class="hero-name" text-anchor="middle">Kevin Rojas · @luunox</text>
-    <text x="450" y="124" class="hero-role" text-anchor="middle">Full Stack Developer  ·  UI/UX  ·  IoT + IA  ·  Lima, Perú</text>
-
-    <g transform="translate(178, 140)">
-      <rect x="0" y="0" width="166" height="24" rx="12" fill="#141321" fill-opacity="0.78" stroke="#fe428e" stroke-opacity="0.55"/>
-      <text x="83" y="16" class="pill-txt" text-anchor="middle">⚡ Self-Taught Dev</text>
-      <rect x="180" y="0" width="184" height="24" rx="12" fill="#141321" fill-opacity="0.78" stroke="#a9fef7" stroke-opacity="0.5"/>
-      <text x="272" y="16" class="pill-txt" text-anchor="middle">☸️ Learning Kubernetes</text>
-      <rect x="378" y="0" width="166" height="24" rx="12" fill="#141321" fill-opacity="0.78" stroke="#f8d847" stroke-opacity="0.5"/>
-      <text x="461" y="16" class="pill-txt" text-anchor="middle">💡 Tech with Purpose</text>
-    </g>
-
-    <text x="450" y="198" class="bio" text-anchor="middle">
-      Soy <tspan class="b-pink">Kevin Rojas</tspan>, <tspan class="b-hi">Full Stack Developer</tspan> y diseñador autodidacta desde <tspan class="b-cyan">Lima, Perú 🇵🇪</tspan>.
-    </text>
-    <text x="450" y="222" class="bio" text-anchor="middle">
-      Me apasiona unir el <tspan class="b-hi">desarrollo web</tspan>, <tspan class="b-hi">UI/UX</tspan>, <tspan class="b-hi">IoT</tspan> e <tspan class="b-hi">Inteligencia Artificial</tspan> para construir soluciones con impacto real.
-    </text>
-    <text x="450" y="246" class="bio" text-anchor="middle">
-      Actualmente profundizo en <tspan class="b-cyan">Kubernetes ☸️</tspan> con la meta de crear tecnología que ayude a personas ciegas a volver a ver. 💡
-    </text>
-
     
-    <g transform="translate(24, 274)">
+    <g transform="translate(24, 14)">
       <rect x="0" y="5" width="852" height="1.5" rx="0.75" fill="url(#divBase)"/>
       <g clip-path="url(#divClip)">
         <rect class="div-beam1" x="0" y="4.5" width="180" height="2.5" fill="url(#beamPink)"/>
@@ -323,7 +263,7 @@
     </g>
 
     <!-- ==================== 2. TERMINAL PROFILE ==================== -->
-    <g transform="translate(24, 304)">
+    <g transform="translate(24, 42)">
       <g clip-path="url(#termClip)">
         <rect width="852" height="332" fill="#0d0c1c" fill-opacity="0.76"/>
         <rect class="scan" x="0" y="0" width="852" height="44" fill="url(#scanGrad)"/>
@@ -356,7 +296,7 @@
     </g>
 
     
-    <g transform="translate(24, 656)">
+    <g transform="translate(24, 394)">
       <rect x="0" y="5" width="852" height="1.5" rx="0.75" fill="url(#divBase)"/>
       <g clip-path="url(#divClip)">
         <rect class="div-beam2" x="0" y="4.5" width="180" height="2.5" fill="url(#beamPink)"/>
@@ -367,17 +307,17 @@
     </g>
 
     <!-- ==================== 3. ESTADISTICAS ==================== -->
-    <text x="26" y="694" class="sec-title">📊  Un poco de mis estadísticas</text>
+    <text x="26" y="432" class="sec-title">📊  Un poco de mis estadísticas</text>
 
     <!-- 3a. GitHub Stats Card (418x195) -->
-    <g transform="translate(24, 710)">
+    <g transform="translate(24, 448)">
       <rect x="0.5" y="0.5" width="417" height="194" rx="8" fill="#0f0e1e" fill-opacity="0.78" stroke="#2b2847"/>
       <text x="20" y="33" class="c-title">luunox · GitHub Stats</text>
       
       <g transform="translate(20, 60)">
         <g transform="translate(0, -12)"><circle cx="8" cy="8" r="2.5" fill="none" stroke="#fe428e" stroke-width="1.6"/><line x1="2" y1="8" x2="5.5" y2="8" stroke="#fe428e" stroke-width="1.6" stroke-linecap="round"/><line x1="10.5" y1="8" x2="14" y2="8" stroke="#fe428e" stroke-width="1.6" stroke-linecap="round"/></g>
         <text x="23" y="0" class="s-label">Total Commits:</text>
-        <text x="200" y="0" class="s-val" text-anchor="end">679</text>
+        <text x="200" y="0" class="s-val" text-anchor="end">680</text>
       </g>
       <g transform="translate(20, 84)">
         <g transform="translate(0, -12)"><circle cx="4.5" cy="4" r="1.8" fill="none" stroke="#fe428e" stroke-width="1.5"/><circle cx="4.5" cy="12" r="1.8" fill="none" stroke="#fe428e" stroke-width="1.5"/><circle cx="11.5" cy="12" r="1.8" fill="none" stroke="#fe428e" stroke-width="1.5"/><line x1="4.5" y1="5.8" x2="4.5" y2="10.2" stroke="#fe428e" stroke-width="1.5"/><path d="M6.3 4h3.2a2 2 0 0 1 2 2v4.2" fill="none" stroke="#fe428e" stroke-width="1.5"/></g>
@@ -402,20 +342,20 @@
       <g transform="translate(324, 94)">
         <circle cx="0" cy="0" r="57" fill="none" stroke="#2b2847" stroke-width="6.5"/>
         <circle cx="0" cy="0" r="57" fill="none" stroke="#fe428e" stroke-width="6.5" stroke-dasharray="286 358" stroke-linecap="round" transform="rotate(-90)"/>
-        <text x="0" y="3" class="ring-val" text-anchor="middle">855</text>
+        <text x="0" y="3" class="ring-val" text-anchor="middle">856</text>
         <text x="0" y="20" class="ring-sub" text-anchor="middle">Contribuciones</text>
       </g>
       <text x="400" y="182" class="c-footer" text-anchor="end">2 cuentas (incl. privado) · 2026-11-28</text>
     </g>
 
     <!-- 3b. Streak Card (418x195) -->
-    <g transform="translate(458, 710)">
+    <g transform="translate(458, 448)">
       <rect x="0.5" y="0.5" width="417" height="194" rx="8" fill="#0f0e1e" fill-opacity="0.78" stroke="#2b2847"/>
       <line x1="139" y1="28" x2="139" y2="167" stroke="#2b2847" stroke-width="1"/>
       <line x1="279" y1="28" x2="279" y2="167" stroke="#2b2847" stroke-width="1"/>
 
       <g transform="translate(69.5, 0)">
-        <text x="0" y="78" class="k-num" text-anchor="middle">855</text>
+        <text x="0" y="78" class="k-num" text-anchor="middle">856</text>
         <text x="0" y="106" class="k-head" text-anchor="middle">Total Contributions</text>
         <text x="0" y="128" class="k-range" text-anchor="middle">Jul 27, 2021 - Present</text>
       </g>
@@ -437,7 +377,7 @@
     </g>
 
     <!-- 3c. Most Used Languages (full-width 852x142) -->
-    <g transform="translate(24, 922)">
+    <g transform="translate(24, 660)">
       <rect x="0.5" y="0.5" width="851" height="141" rx="8" fill="#0f0e1e" fill-opacity="0.78" stroke="#2b2847"/>
       <text x="24" y="32" class="c-title">Most Used Languages</text>
       <text x="828" y="30" class="c-footer" text-anchor="end">2 cuentas (incl. privado) · 2026-11-28</text>
@@ -488,7 +428,7 @@
     </g>
 
     
-    <g transform="translate(24, 1082)">
+    <g transform="translate(24, 820)">
       <rect x="0" y="5" width="852" height="1.5" rx="0.75" fill="url(#divBase)"/>
       <g clip-path="url(#divClip)">
         <rect class="div-beam1" x="0" y="4.5" width="180" height="2.5" fill="url(#beamPink)"/>
@@ -499,8 +439,8 @@
     </g>
 
     <!-- ==================== 4. GITHUB TROPHIES ==================== -->
-    <text x="26" y="1120" class="sec-title">🏆  GitHub Trophies</text>
-    <g transform="translate(24, 1136)">
+    <text x="26" y="858" class="sec-title">🏆  GitHub Trophies</text>
+    <g transform="translate(24, 874)">
       
       <g transform="translate(0, 0)">
         <rect x="0.5" y="0.5" width="131" height="155" rx="8" fill="#0f0e1e" fill-opacity="0.78" stroke="#2b2847"/>
@@ -515,7 +455,7 @@
           <text x="0" y="0" fill="#141321" font-family="'Segoe UI', Ubuntu, Sans-Serif" font-weight="800" font-size="10.5" text-anchor="middle">AAA</text>
         </g>
         <text x="66" y="104" class="tr-sub" text-anchor="middle">Ultra Committer</text>
-        <text x="66" y="122" class="tr-val" text-anchor="middle">679</text>
+        <text x="66" y="122" class="tr-val" text-anchor="middle">680</text>
         <rect x="17" y="135" width="98" height="5.5" rx="2.75" fill="#2b2847"/>
         <rect x="17" y="135" width="35" height="5.5" rx="2.75" fill="#a9fef7"/>
       </g>
@@ -549,9 +489,9 @@
           <text x="0" y="0" fill="#141321" font-family="'Segoe UI', Ubuntu, Sans-Serif" font-weight="800" font-size="10.5" text-anchor="middle">AAA</text>
         </g>
         <text x="66" y="104" class="tr-sub" text-anchor="middle">Active Builder</text>
-        <text x="66" y="122" class="tr-val" text-anchor="middle">855</text>
+        <text x="66" y="122" class="tr-val" text-anchor="middle">856</text>
         <rect x="17" y="135" width="98" height="5.5" rx="2.75" fill="#2b2847"/>
-        <rect x="17" y="135" width="30" height="5.5" rx="2.75" fill="#a9fef7"/>
+        <rect x="17" y="135" width="31" height="5.5" rx="2.75" fill="#a9fef7"/>
       </g>
       <g transform="translate(432, 0)">
         <rect x="0.5" y="0.5" width="131" height="155" rx="8" fill="#0f0e1e" fill-opacity="0.78" stroke="#2b2847"/>
@@ -607,7 +547,7 @@
     </g>
 
     
-    <g transform="translate(24, 1312)">
+    <g transform="translate(24, 1050)">
       <rect x="0" y="5" width="852" height="1.5" rx="0.75" fill="url(#divBase)"/>
       <g clip-path="url(#divClip)">
         <rect class="div-beam2" x="0" y="4.5" width="180" height="2.5" fill="url(#beamPink)"/>
@@ -618,10 +558,10 @@
     </g>
 
     <!-- ==================== 5. TECH STACK (67 ICONS) ==================== -->
-    <text x="26" y="1350" class="sec-title">🚀  Algunas herramientas que he aprendido</text>
-    <text x="874" y="1349" class="c-footer" text-anchor="end">67 tecnologías · 7 categorías</text>
+    <text x="26" y="1088" class="sec-title">🚀  Algunas herramientas que he aprendido</text>
+    <text x="874" y="1087" class="c-footer" text-anchor="end">67 tecnologías · 7 categorías</text>
     
-    <g transform="translate(24, 1366)">
+    <g transform="translate(24, 1104)">
       <rect x="0.5" y="0.5" width="851" height="115" rx="10" fill="#0f0e1e" fill-opacity="0.78" stroke="#2b2847"/>
       <text x="18" y="23" class="cat-title">💻  Lenguajes de Programación</text>
       <text x="834" y="22" class="cat-count" text-anchor="end">8 tech</text>
@@ -666,7 +606,7 @@
           <text x="33" y="56" class="tech-lbl" text-anchor="middle">Bash</text>
         </g>
     </g>
-    <g transform="translate(24, 1494)">
+    <g transform="translate(24, 1232)">
       <rect x="0.5" y="0.5" width="851" height="189" rx="10" fill="#0f0e1e" fill-opacity="0.78" stroke="#2b2847"/>
       <text x="18" y="23" class="cat-title">🎨  Frontend y Diseño</text>
       <text x="834" y="22" class="cat-count" text-anchor="end">22 tech</text>
@@ -781,7 +721,7 @@
           <text x="33" y="56" class="tech-lbl" text-anchor="middle">Photoshop</text>
         </g>
     </g>
-    <g transform="translate(24, 1696)">
+    <g transform="translate(24, 1434)">
       <rect x="0.5" y="0.5" width="851" height="115" rx="10" fill="#0f0e1e" fill-opacity="0.78" stroke="#2b2847"/>
       <text x="18" y="23" class="cat-title">⚙️  Backend y APIs</text>
       <text x="834" y="22" class="cat-count" text-anchor="end">6 tech</text>
@@ -816,7 +756,7 @@
           <text x="33" y="56" class="tech-lbl" text-anchor="middle">Postman</text>
         </g>
     </g>
-    <g transform="translate(24, 1824)">
+    <g transform="translate(24, 1562)">
       <rect x="0.5" y="0.5" width="851" height="115" rx="10" fill="#0f0e1e" fill-opacity="0.78" stroke="#2b2847"/>
       <text x="18" y="23" class="cat-title">📱  Desarrollo Móvil y Escritorio</text>
       <text x="834" y="22" class="cat-count" text-anchor="end">7 tech</text>
@@ -856,7 +796,7 @@
           <text x="33" y="56" class="tech-lbl" text-anchor="middle">Electron</text>
         </g>
     </g>
-    <g transform="translate(24, 1952)">
+    <g transform="translate(24, 1690)">
       <rect x="0.5" y="0.5" width="851" height="115" rx="10" fill="#0f0e1e" fill-opacity="0.78" stroke="#2b2847"/>
       <text x="18" y="23" class="cat-title">🗄️  Bases de Datos y Motores de Búsqueda</text>
       <text x="834" y="22" class="cat-count" text-anchor="end">9 tech</text>
@@ -906,7 +846,7 @@
           <text x="33" y="56" class="tech-lbl" text-anchor="middle">Firebase</text>
         </g>
     </g>
-    <g transform="translate(24, 2080)">
+    <g transform="translate(24, 1818)">
       <rect x="0.5" y="0.5" width="851" height="115" rx="10" fill="#0f0e1e" fill-opacity="0.78" stroke="#2b2847"/>
       <text x="18" y="23" class="cat-title">☁️  Cloud, DevOps y Entorno</text>
       <text x="834" y="22" class="cat-count" text-anchor="end">10 tech</text>
@@ -961,7 +901,7 @@
           <text x="33" y="56" class="tech-lbl" text-anchor="middle">VS Code</text>
         </g>
     </g>
-    <g transform="translate(24, 2208)">
+    <g transform="translate(24, 1946)">
       <rect x="0.5" y="0.5" width="851" height="115" rx="10" fill="#0f0e1e" fill-opacity="0.78" stroke="#2b2847"/>
       <text x="18" y="23" class="cat-title">🧪  Testing, Automatización y Hardware (IoT)</text>
       <text x="834" y="22" class="cat-count" text-anchor="end">5 tech</text>
@@ -994,13 +934,13 @@
 
     <!-- ==================== 6. ANIMATED COSMIC FOOTER ==================== -->
     <g class="w-back">
-      <path d="M0,2382 C150,2356 300,2408 450,2382 C600,2356 750,2408 900,2382 C1050,2356 1200,2408 1350,2382 C1500,2356 1650,2408 1800,2382 L1800,2440 L0,2440 Z" fill="url(#waveG2)"/>
+      <path d="M0,2120 C150,2094 300,2146 450,2120 C600,2094 750,2146 900,2120 C1050,2094 1200,2146 1350,2120 C1500,2094 1650,2146 1800,2120 L1800,2178 L0,2178 Z" fill="url(#waveG2)"/>
     </g>
     <g class="w-front">
-      <path d="M0,2398 C150,2420 300,2376 450,2398 C600,2420 750,2376 900,2398 C1050,2420 1200,2376 1350,2398 C1500,2420 1650,2376 1800,2398 L1800,2440 L0,2440 Z" fill="url(#waveG1)"/>
+      <path d="M0,2136 C150,2158 300,2114 450,2136 C600,2158 750,2114 900,2136 C1050,2158 1200,2114 1350,2136 C1500,2158 1650,2114 1800,2136 L1800,2178 L0,2178 Z" fill="url(#waveG1)"/>
     </g>
-    <text x="450" y="2404" class="f-txt" text-anchor="middle">✨ Gracias por visitar mi perfil · ¡Construyamos algo increíble juntos! ✨</text>
+    <text x="450" y="2142" class="f-txt" text-anchor="middle">✨ Gracias por visitar mi perfil · ¡Construyamos algo increíble juntos! ✨</text>
   </g>
 
-  <rect x="0.5" y="0.5" width="899" height="2439" rx="14" fill="none" stroke="#2b2847"/>
+  <path d="M0.5,0 V2163.5 A14,14 0 0 0 14.5,2177.5 H885.5 A14,14 0 0 0 899.5,2163.5 V0" fill="none" stroke="#2b2847"/>
 </svg>
