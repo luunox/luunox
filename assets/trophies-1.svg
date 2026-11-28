@@ -61,7 +61,7 @@
     </g>
 
     <text x="78.5" y="110" class="t-sub" text-anchor="middle">Ultra Committer</text>
-    <text x="78.5" y="129" class="t-val" text-anchor="middle">676</text>
+    <text x="78.5" y="129" class="t-val" text-anchor="middle">678</text>
     <rect x="18" y="142" width="121" height="6" rx="3" fill="#2b2847"/>
     <rect x="18" y="142" width="43" height="6" rx="3" fill="#a9fef7"/>
   </g>
@@ -92,9 +92,9 @@
     </g>
 
     <text x="78.5" y="110" class="t-sub" text-anchor="middle">PR Master</text>
-    <text x="78.5" y="129" class="t-val" text-anchor="middle">144 PRs</text>
+    <text x="78.5" y="129" class="t-val" text-anchor="middle">145 PRs</text>
     <rect x="18" y="142" width="121" height="6" rx="3" fill="#2b2847"/>
-    <rect x="18" y="142" width="22" height="6" rx="3" fill="#f8d847"/>
+    <rect x="18" y="142" width="23" height="6" rx="3" fill="#f8d847"/>
   </g>
   <g transform="translate(338, 0)">
     <g clip-path="url(#tc2)">
@@ -123,8 +123,8 @@
     </g>
 
     <text x="78.5" y="110" class="t-sub" text-anchor="middle">Active Builder</text>
-    <text x="78.5" y="129" class="t-val" text-anchor="middle">850</text>
+    <text x="78.5" y="129" class="t-val" text-anchor="middle">853</text>
     <rect x="18" y="142" width="121" height="6" rx="3" fill="#2b2847"/>
-    <rect x="18" y="142" width="36" height="6" rx="3" fill="#a9fef7"/>
+    <rect x="18" y="142" width="37" height="6" rx="3" fill="#a9fef7"/>
   </g>
 </svg>
