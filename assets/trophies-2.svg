@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="511" height="173" viewBox="-8 -4 511 173" role="img" aria-label="GitHub Trophies Row 2">
+  <style>
+    .t-title { font: 700 13.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #fe428e; }
+    .t-sub { font: 600 11.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7; }
+    .t-val { font: 700 12.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #f8d847; }
+  </style>
+  <g transform="translate(0, 0)">
+    <rect x="0.5" y="0.5" width="156" height="164" rx="6" fill="#141321" stroke="#2b2847"/>
+    <text x="78.5" y="24" class="t-title" text-anchor="middle">Longest Streak</text>
+
+    <g transform="translate(78.5, 62)">
+      <circle cx="0" cy="0" r="24" fill="#194620" opacity="0.55"/>
+      <path d="M-13,-14 H13 V-4 C13,5 7,11 0,12 C-7,11 -13,5 -13,-4 Z" fill="#56d364"/>
+      <path d="M-13,-11 H-19 C-19,-3 -16,2 -11,3" fill="none" stroke="#56d364" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M13,-11 H19 C19,-3 16,2 11,3" fill="none" stroke="#56d364" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="-3.5" y="11" width="7" height="6" fill="#56d364"/>
+      <rect x="-10" y="16.5" width="20" height="3.5" rx="1.5" fill="#a8f5b0"/>
+      <text x="0" y="0" fill="#141321" font-family="'Segoe UI', Ubuntu, Sans-Serif" font-weight="800" font-size="14" text-anchor="middle">A</text>
+    </g>
+
+    <text x="78.5" y="110" class="t-sub" text-anchor="middle">Streak Runner</text>
+    <text x="78.5" y="129" class="t-val" text-anchor="middle">13 days</text>
+    <rect x="18" y="142" width="121" height="6" rx="3" fill="#2b2847"/>
+    <rect x="18" y="142" width="104" height="6" rx="3" fill="#56d364"/>
+  </g>
+  <g transform="translate(169, 0)">
+    <rect x="0.5" y="0.5" width="156" height="164" rx="6" fill="#141321" stroke="#2b2847"/>
+    <text x="78.5" y="24" class="t-title" text-anchor="middle">Polyglot</text>
+
+    <g transform="translate(78.5, 62)">
+      <circle cx="0" cy="0" r="24" fill="#5c4b14" opacity="0.55"/>
+      <path d="M-13,-14 H13 V-4 C13,5 7,11 0,12 C-7,11 -13,5 -13,-4 Z" fill="#f8d847"/>
+      <path d="M-13,-11 H-19 C-19,-3 -16,2 -11,3" fill="none" stroke="#f8d847" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M13,-11 H19 C19,-3 16,2 11,3" fill="none" stroke="#f8d847" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="-3.5" y="11" width="7" height="6" fill="#f8d847"/>
+      <rect x="-10" y="16.5" width="20" height="3.5" rx="1.5" fill="#fff099"/>
+      <text x="0" y="0" fill="#141321" font-family="'Segoe UI', Ubuntu, Sans-Serif" font-weight="800" font-size="14" text-anchor="middle">S</text>
+    </g>
+
+    <text x="78.5" y="110" class="t-sub" text-anchor="middle">Polyglot Dev</text>
+    <text x="78.5" y="129" class="t-val" text-anchor="middle">13 langs</text>
+    <rect x="18" y="142" width="121" height="6" rx="3" fill="#2b2847"/>
+    <rect x="18" y="142" width="30" height="6" rx="3" fill="#f8d847"/>
+  </g>
+  <g transform="translate(338, 0)">
+    <rect x="0.5" y="0.5" width="156" height="164" rx="6" fill="#141321" stroke="#2b2847"/>
+    <text x="78.5" y="24" class="t-title" text-anchor="middle">Experience</text>
+
+    <g transform="translate(78.5, 62)">
+      <circle cx="0" cy="0" r="24" fill="#1f4e52" opacity="0.55"/>
+      <path d="M-13,-14 H13 V-4 C13,5 7,11 0,12 C-7,11 -13,5 -13,-4 Z" fill="#a9fef7"/>
+      <path d="M-13,-11 H-19 C-19,-3 -16,2 -11,3" fill="none" stroke="#a9fef7" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M13,-11 H19 C19,-3 16,2 11,3" fill="none" stroke="#a9fef7" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="-3.5" y="11" width="7" height="6" fill="#a9fef7"/>
+      <rect x="-10" y="16.5" width="20" height="3.5" rx="1.5" fill="#e0fffe"/>
+      <text x="0" y="0" fill="#141321" font-family="'Segoe UI', Ubuntu, Sans-Serif" font-weight="800" font-size="11" text-anchor="middle">AAA</text>
+    </g>
+
+    <text x="78.5" y="110" class="t-sub" text-anchor="middle">Veteran Dev</text>
+    <text x="78.5" y="129" class="t-val" text-anchor="middle">5 yrs</text>
+    <rect x="18" y="142" width="121" height="6" rx="3" fill="#2b2847"/>
+    <rect x="18" y="142" width="10" height="6" rx="3" fill="#a9fef7"/>
+  </g>
+</svg>
