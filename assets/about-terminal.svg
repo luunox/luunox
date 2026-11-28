@@ -42,6 +42,9 @@
     .g2 { animation: driftB 15s ease-in-out infinite; }
     .blink { animation: blinkAnim 1.1s steps(1) infinite; }
     .led { animation: ledPulse 2.4s ease-in-out infinite; }
+    .ts1 { animation: tsTw 3.1s ease-in-out infinite; }
+    .ts2 { animation: tsTw 4.3s ease-in-out 1.2s infinite; }
+    .ts3 { animation: tsTw 2.7s ease-in-out 0.5s infinite; }
 
     @keyframes scanMove {
       0% { transform: translateY(-60px); }
@@ -62,6 +65,10 @@
     @keyframes ledPulse {
       0%, 100% { opacity: 0.45; }
       50% { opacity: 1; }
+    }
+    @keyframes tsTw {
+      0%, 100% { opacity: 0.12; }
+      50% { opacity: 0.85; }
     }
   </style>
 
@@ -89,6 +96,18 @@
     <!-- Subtle drifting glows -->
     <g class="g1"><circle cx="150" cy="110" r="190" fill="url(#tGlow1)"/></g>
     <g class="g2"><circle cx="770" cy="260" r="210" fill="url(#tGlow2)"/></g>
+
+    <!-- Subtle background starfield -->
+    <circle class="ts1" cx="640" cy="68" r="1.2" fill="#a9fef7"/>
+    <circle class="ts2" cx="735" cy="96" r="1.5" fill="#fe428e"/>
+    <circle class="ts3" cx="842" cy="64" r="1.3" fill="#ffffff"/>
+    <circle class="ts1" cx="810" cy="142" r="1.1" fill="#f8d847"/>
+    <circle class="ts2" cx="868" cy="210" r="1.4" fill="#a9fef7"/>
+    <circle class="ts3" cx="760" cy="286" r="1.2" fill="#c7d2fe"/>
+    <circle class="ts1" cx="685" cy="318" r="1.3" fill="#fe428e"/>
+    <circle class="ts2" cx="838" cy="322" r="1.2" fill="#ffffff"/>
+    <circle class="ts3" cx="48" cy="326" r="1.1" fill="#a9fef7"/>
+    <circle class="ts1" cx="515" cy="58" r="1.1" fill="#c7d2fe"/>
 
     <!-- Animated cyber scanline -->
     <rect class="scan" x="0" y="0" width="900" height="48" fill="url(#scanGrad)"/>

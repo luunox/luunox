@@ -454,6 +454,8 @@ function renderStatsSvg(agg, accountCount, includesPrivate) {
     .footer { font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8b88a8; }
     .s-glow { animation: sDrift 11s ease-in-out infinite; }
     .s-beam { animation: sSweep 5.5s linear infinite; }
+    .s-st1 { animation: sTw 3.1s ease-in-out infinite; }
+    .s-st2 { animation: sTw 4.2s ease-in-out 1.1s infinite; }
     @keyframes sDrift {
       0%, 100% { transform: translate(0px, 0px); }
       50% { transform: translate(-35px, 18px); }
@@ -461,6 +463,10 @@ function renderStatsSvg(agg, accountCount, includesPrivate) {
     @keyframes sSweep {
       0% { transform: translateX(-160px); }
       100% { transform: translateX(520px); }
+    }
+    @keyframes sTw {
+      0%, 100% { opacity: 0.14; }
+      50% { opacity: 0.85; }
     }
   </style>
   <g clip-path="url(#sClip)">
@@ -472,6 +478,12 @@ function renderStatsSvg(agg, accountCount, includesPrivate) {
       <line x1="297" y1="0" x2="297" y2="195"/><line x1="396" y1="0" x2="396" y2="195"/>
     </g>
     <g class="s-glow"><circle cx="395" cy="90" r="130" fill="url(#sGlow)"/></g>
+    <circle class="s-st1" cx="276" cy="24" r="1.2" fill="#a9fef7"/>
+    <circle class="s-st2" cx="462" cy="26" r="1.3" fill="#fe428e"/>
+    <circle class="s-st1" cx="476" cy="112" r="1.1" fill="#ffffff"/>
+    <circle class="s-st2" cx="292" cy="158" r="1.2" fill="#f8d847"/>
+    <circle class="s-st1" cx="18" cy="180" r="1.1" fill="#c7d2fe"/>
+    <circle class="s-st2" cx="242" cy="48" r="1" fill="#ffffff"/>
     <rect class="s-beam" x="0" y="0.5" width="150" height="2" fill="url(#sBeam)"/>
   </g>
   <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="none" stroke="#2b2847"/>
@@ -526,6 +538,8 @@ function renderStreakSvg(streaks) {
     .range { font: 400 11px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8b88a8; }
     .k-glow { animation: kPulse 4.5s ease-in-out infinite; }
     .k-beam { animation: kSweep 6s linear infinite; }
+    .k-st1 { animation: kTw 3.3s ease-in-out infinite; }
+    .k-st2 { animation: kTw 4.4s ease-in-out 0.9s infinite; }
     @keyframes kPulse {
       0%, 100% { opacity: 0.65; }
       50% { opacity: 1; }
@@ -533,6 +547,10 @@ function renderStreakSvg(streaks) {
     @keyframes kSweep {
       0% { transform: translateX(520px); }
       100% { transform: translateX(-160px); }
+    }
+    @keyframes kTw {
+      0%, 100% { opacity: 0.14; }
+      50% { opacity: 0.85; }
     }
   </style>
   <g clip-path="url(#kClip)">
@@ -544,6 +562,13 @@ function renderStreakSvg(streaks) {
       <line x1="297" y1="0" x2="297" y2="195"/><line x1="396" y1="0" x2="396" y2="195"/>
     </g>
     <circle class="k-glow" cx="247.5" cy="76" r="115" fill="url(#kGlow)"/>
+    <circle class="k-st1" cx="28" cy="24" r="1.2" fill="#a9fef7"/>
+    <circle class="k-st2" cx="142" cy="34" r="1.1" fill="#f8d847"/>
+    <circle class="k-st1" cx="195" cy="18" r="1.2" fill="#ffffff"/>
+    <circle class="k-st2" cx="352" cy="24" r="1.3" fill="#fe428e"/>
+    <circle class="k-st1" cx="468" cy="32" r="1.1" fill="#a9fef7"/>
+    <circle class="k-st2" cx="44" cy="168" r="1.2" fill="#c7d2fe"/>
+    <circle class="k-st1" cx="458" cy="170" r="1.2" fill="#f8d847"/>
     <rect class="k-beam" x="0" y="0.5" width="150" height="2" fill="url(#kBeam)"/>
   </g>
   <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="none" stroke="#2b2847"/>
@@ -657,6 +682,8 @@ function renderTopLangsSvg(topLangs, accountCount, includesPrivate) {
     .footer { font: 400 10px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8b88a8; }
     .l-glow { animation: lDrift 12s ease-in-out infinite; }
     .l-beam { animation: lSweep 5.2s linear infinite; }
+    .l-st1 { animation: lTw 3s ease-in-out infinite; }
+    .l-st2 { animation: lTw 4.1s ease-in-out 1.3s infinite; }
     @keyframes lDrift {
       0%, 100% { transform: translate(0px, 0px); }
       50% { transform: translate(45px, -16px); }
@@ -664,6 +691,10 @@ function renderTopLangsSvg(topLangs, accountCount, includesPrivate) {
     @keyframes lSweep {
       0% { transform: translateX(-160px); }
       100% { transform: translateX(520px); }
+    }
+    @keyframes lTw {
+      0%, 100% { opacity: 0.14; }
+      50% { opacity: 0.85; }
     }
   </style>
   <g clip-path="url(#lClip)">
@@ -675,6 +706,12 @@ function renderTopLangsSvg(topLangs, accountCount, includesPrivate) {
       <line x1="297" y1="0" x2="297" y2="195"/><line x1="396" y1="0" x2="396" y2="195"/>
     </g>
     <g class="l-glow"><circle cx="110" cy="145" r="140" fill="url(#lGlow)"/></g>
+    <circle class="l-st1" cx="342" cy="24" r="1.2" fill="#a9fef7"/>
+    <circle class="l-st2" cx="464" cy="28" r="1.3" fill="#fe428e"/>
+    <circle class="l-st1" cx="478" cy="108" r="1.1" fill="#ffffff"/>
+    <circle class="l-st2" cx="222" cy="174" r="1.1" fill="#f8d847"/>
+    <circle class="l-st1" cx="22" cy="176" r="1.2" fill="#c7d2fe"/>
+    <circle class="l-st2" cx="436" cy="162" r="1" fill="#a9fef7"/>
     <rect class="l-beam" x="0" y="0.5" width="150" height="2" fill="url(#lBeam)"/>
   </g>
   <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="none" stroke="#2b2847"/>
@@ -828,6 +865,10 @@ function renderTrophyGroupSvg(trophies, label) {
         <line x1="0" y1="41" x2="${cardW}" y2="41"/><line x1="0" y1="82" x2="${cardW}" y2="82"/><line x1="0" y1="123" x2="${cardW}" y2="123"/>
         <line x1="52" y1="0" x2="52" y2="${cardH}"/><line x1="104" y1="0" x2="104" y2="${cardH}"/>
       </g>
+      <circle class="t-st1" cx="18" cy="36" r="1.1" fill="#a9fef7" style="animation-delay:${(idx * 0.7).toFixed(1)}s"/>
+      <circle class="t-st2" cx="138" cy="46" r="1.2" fill="#fe428e" style="animation-delay:${(idx * 0.9).toFixed(1)}s"/>
+      <circle class="t-st1" cx="22" cy="118" r="1" fill="#f8d847" style="animation-delay:${(idx * 1.1).toFixed(1)}s"/>
+      <circle class="t-st2" cx="140" cy="114" r="1.1" fill="#ffffff" style="animation-delay:${(idx * 0.5).toFixed(1)}s"/>
       <rect class="t-beam" x="0" y="0.5" width="75" height="2" fill="url(#tBeam)" style="animation-delay:${(idx * 1.4).toFixed(1)}s"/>
     </g>
     <rect x="0.5" y="0.5" width="${cardW - 1}" height="${cardH - 1}" rx="6" fill="none" stroke="#2b2847"/>
@@ -872,6 +913,8 @@ function renderTrophyGroupSvg(trophies, label) {
     .t-val { font: 700 12.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #f8d847; }
     .t-aura { animation: tPulse 3.6s ease-in-out infinite; }
     .t-beam { animation: tSweep 5s linear infinite; }
+    .t-st1 { animation: tTw 3.2s ease-in-out infinite; }
+    .t-st2 { animation: tTw 4.3s ease-in-out infinite; }
     @keyframes tPulse {
       0%, 100% { opacity: 0.4; }
       50% { opacity: 0.88; }
@@ -879,6 +922,10 @@ function renderTrophyGroupSvg(trophies, label) {
     @keyframes tSweep {
       0% { transform: translateX(-80px); }
       100% { transform: translateX(170px); }
+    }
+    @keyframes tTw {
+      0%, 100% { opacity: 0.14; }
+      50% { opacity: 0.85; }
     }
   </style>${cards}
 </svg>

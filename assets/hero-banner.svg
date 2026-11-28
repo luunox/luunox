@@ -39,6 +39,12 @@
       <stop offset="100%" stop-color="#f8d847" stop-opacity="0.22"/>
     </linearGradient>
 
+    <linearGradient id="hMeteor" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a9fef7" stop-opacity="0"/>
+      <stop offset="85%" stop-color="#a9fef7" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+    </linearGradient>
+
     <clipPath id="cardClip">
       <rect x="0.5" y="0.5" width="899" height="219" rx="12"/>
     </clipPath>
@@ -60,6 +66,7 @@
     .star-a { animation: twinkle 3.2s ease-in-out infinite; }
     .star-b { animation: twinkle 4.5s ease-in-out 1.1s infinite; }
     .star-c { animation: twinkle 2.8s ease-in-out 0.6s infinite; }
+    .h-shoot { animation: heroShoot 8.5s ease-in infinite; }
 
     @keyframes float1 {
       0%, 100% { transform: translate(0px, 0px); }
@@ -85,6 +92,12 @@
       0%, 100% { opacity: 0.2; }
       50% { opacity: 0.95; }
     }
+    @keyframes heroShoot {
+      0%, 74% { transform: translate(-120px, -10px); opacity: 0; }
+      78% { opacity: 0.9; }
+      94% { transform: translate(780px, 120px); opacity: 0; }
+      100% { transform: translate(780px, 120px); opacity: 0; }
+    }
   </style>
 
   <g clip-path="url(#cardClip)">
@@ -108,15 +121,25 @@
     <g class="orb-2"><circle cx="740" cy="80" r="190" fill="url(#orbCyan)"/></g>
     <g class="orb-3"><circle cx="460" cy="145" r="160" fill="url(#orbViolet)"/></g>
 
-    <!-- Twinkling particles -->
+    <!-- Twinkling starfield + shooting star -->
+    <circle class="star-a" cx="46" cy="24" r="1.2" fill="#ffffff"/>
     <circle class="star-a" cx="84" cy="42" r="2" fill="#a9fef7"/>
+    <circle class="star-c" cx="142" cy="84" r="1.1" fill="#c7d2fe"/>
     <circle class="star-b" cx="195" cy="28" r="1.5" fill="#fe428e"/>
+    <circle class="star-b" cx="255" cy="118" r="1.2" fill="#a9fef7"/>
     <circle class="star-c" cx="310" cy="52" r="1.8" fill="#f8d847"/>
+    <circle class="star-a" cx="560" cy="22" r="1.2" fill="#ffffff"/>
     <circle class="star-b" cx="620" cy="36" r="2" fill="#a9fef7"/>
+    <circle class="star-c" cx="678" cy="108" r="1.1" fill="#c7d2fe"/>
     <circle class="star-a" cx="725" cy="60" r="1.6" fill="#f8d847"/>
     <circle class="star-c" cx="825" cy="34" r="2.2" fill="#fe428e"/>
+    <circle class="star-b" cx="868" cy="78" r="1.3" fill="#ffffff"/>
     <circle class="star-a" cx="120" cy="135" r="1.6" fill="#f8d847"/>
     <circle class="star-b" cx="790" cy="128" r="1.8" fill="#a9fef7"/>
+    <g class="h-shoot">
+      <line x1="0" y1="18" x2="78" y2="30" stroke="url(#hMeteor)" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="78" cy="30" r="1.8" fill="#ffffff"/>
+    </g>
 
     <!-- Animated layered neon waves -->
     <g class="wave-back">
