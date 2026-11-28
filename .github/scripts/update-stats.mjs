@@ -310,6 +310,7 @@ async function collectAccountStats(source) {
 
   return {
     login: profileData.login,
+    createdAt: profileData.createdAt,
     commits: commits + restricted,
     hasPrivate: restricted > 0 || source.mode === 'viewer',
     prs,
@@ -572,6 +573,171 @@ function renderTopLangsSvg(topLangs, accountCount, includesPrivate) {
 `;
 }
 
+function computeTrophyRank(value, tiers) {
+  let current = tiers[0];
+  let next = tiers[1] || null;
+  for (let i = 0; i < tiers.length; i += 1) {
+    if (value >= tiers[i].min) {
+      current = tiers[i];
+      next = tiers[i + 1] || null;
+    }
+  }
+  const progress = next
+    ? Math.max(0.08, Math.min(1, (value - current.min) / Math.max(1, next.min - current.min)))
+    : 1;
+  return { ...current, nextMin: next ? next.min : null, progress };
+}
+
+function getRankPalette(rank) {
+  if (rank === 'SSS' || rank === 'SS' || rank === 'S') {
+    return { main: '#f8d847', accent: '#fff099', ring: '#5c4b14', badgeText: '#141321' };
+  }
+  if (rank === 'AAA' || rank === 'AA') {
+    return { main: '#a9fef7', accent: '#e0fffe', ring: '#1f4e52', badgeText: '#141321' };
+  }
+  if (rank === 'A') {
+    return { main: '#56d364', accent: '#a8f5b0', ring: '#194620', badgeText: '#141321' };
+  }
+  if (rank === 'B') {
+    return { main: '#fb8c00', accent: '#ffc266', ring: '#4f2c00', badgeText: '#141321' };
+  }
+  return { main: '#8b88a8', accent: '#c2c0d6', ring: '#2b2847', badgeText: '#141321' };
+}
+
+function buildTrophies(totals, streaks, languageCount, yearsExp) {
+  return [
+    {
+      title: 'Commits',
+      valueLabel: formatCompact(totals.commits),
+      ...computeTrophyRank(totals.commits, [
+        { min: 0, rank: 'C', subtitle: 'First Commits' },
+        { min: 50, rank: 'B', subtitle: 'Committer' },
+        { min: 150, rank: 'A', subtitle: 'High Committer' },
+        { min: 300, rank: 'AA', subtitle: 'Super Committer' },
+        { min: 500, rank: 'AAA', subtitle: 'Ultra Committer' },
+        { min: 1000, rank: 'S', subtitle: 'Hyper Committer' },
+        { min: 2500, rank: 'SS', subtitle: 'God Committer' },
+        { min: 5000, rank: 'SSS', subtitle: 'Legend Committer' },
+      ]),
+    },
+    {
+      title: 'Pull Requests',
+      valueLabel: `${formatNumber(totals.prs)} PRs`,
+      ...computeTrophyRank(totals.prs, [
+        { min: 0, rank: 'C', subtitle: 'First PR' },
+        { min: 5, rank: 'B', subtitle: 'PR Contributor' },
+        { min: 15, rank: 'A', subtitle: 'PR Builder' },
+        { min: 40, rank: 'AA', subtitle: 'PR Reviewer' },
+        { min: 80, rank: 'AAA', subtitle: 'PR Specialist' },
+        { min: 120, rank: 'S', subtitle: 'PR Master' },
+        { min: 250, rank: 'SS', subtitle: 'PR Legend' },
+        { min: 500, rank: 'SSS', subtitle: 'PR Grandmaster' },
+      ]),
+    },
+    {
+      title: 'Contributions',
+      valueLabel: formatCompact(totals.totalContributions),
+      ...computeTrophyRank(totals.totalContributions, [
+        { min: 0, rank: 'C', subtitle: 'Starter' },
+        { min: 50, rank: 'B', subtitle: 'Contributor' },
+        { min: 200, rank: 'A', subtitle: 'Regular Dev' },
+        { min: 400, rank: 'AA', subtitle: 'Core Builder' },
+        { min: 700, rank: 'AAA', subtitle: 'Active Builder' },
+        { min: 1200, rank: 'S', subtitle: 'Top Builder' },
+        { min: 2500, rank: 'SS', subtitle: 'Power Builder' },
+        { min: 5000, rank: 'SSS', subtitle: 'Elite Builder' },
+      ]),
+    },
+    {
+      title: 'Longest Streak',
+      valueLabel: `${streaks.longestStreak.length} days`,
+      ...computeTrophyRank(streaks.longestStreak.length, [
+        { min: 0, rank: 'C', subtitle: 'Warming Up' },
+        { min: 3, rank: 'B', subtitle: 'Consistent' },
+        { min: 7, rank: 'A', subtitle: 'Streak Runner' },
+        { min: 14, rank: 'AA', subtitle: 'Focused Dev' },
+        { min: 30, rank: 'AAA', subtitle: 'Monthly Streak' },
+        { min: 60, rank: 'S', subtitle: 'Unstoppable' },
+        { min: 120, rank: 'SS', subtitle: 'Iron Streak' },
+        { min: 365, rank: 'SSS', subtitle: 'Year-Round' },
+      ]),
+    },
+    {
+      title: 'Polyglot',
+      valueLabel: `${languageCount} langs`,
+      ...computeTrophyRank(languageCount, [
+        { min: 0, rank: 'C', subtitle: 'Explorer' },
+        { min: 2, rank: 'B', subtitle: 'Bilingual' },
+        { min: 4, rank: 'A', subtitle: 'Versatile' },
+        { min: 6, rank: 'AA', subtitle: 'Full Stack' },
+        { min: 8, rank: 'AAA', subtitle: 'Multi-Stack' },
+        { min: 12, rank: 'S', subtitle: 'Polyglot Dev' },
+        { min: 16, rank: 'SS', subtitle: 'Arch Polyglot' },
+        { min: 20, rank: 'SSS', subtitle: 'Master Polyglot' },
+      ]),
+    },
+    {
+      title: 'Experience',
+      valueLabel: `${yearsExp} yrs`,
+      ...computeTrophyRank(yearsExp, [
+        { min: 0, rank: 'C', subtitle: 'Newcomer' },
+        { min: 1, rank: 'B', subtitle: 'Developer' },
+        { min: 2, rank: 'A', subtitle: 'Seasoned Dev' },
+        { min: 3, rank: 'AA', subtitle: 'Senior Dev' },
+        { min: 5, rank: 'AAA', subtitle: 'Veteran Dev' },
+        { min: 7, rank: 'S', subtitle: 'Master Dev' },
+        { min: 10, rank: 'SS', subtitle: 'Grandmaster' },
+        { min: 15, rank: 'SSS', subtitle: 'Legend' },
+      ]),
+    },
+  ];
+}
+
+function renderTrophyGroupSvg(trophies, label) {
+  const cardW = 157;
+  const cardH = 165;
+  const gap = 12;
+
+  const cards = trophies
+    .map((t, idx) => {
+      const x = idx * (cardW + gap);
+      const p = getRankPalette(t.rank);
+      const barW = Math.round(121 * t.progress);
+      const rankFontSize = t.rank.length >= 3 ? 11 : t.rank.length === 2 ? 12.5 : 14;
+
+      return `
+  <g transform="translate(${x}, 0)">
+    <rect x="0.5" y="0.5" width="${cardW - 1}" height="${cardH - 1}" rx="6" fill="#141321" stroke="#2b2847"/>
+    <text x="${cardW / 2}" y="24" class="t-title" text-anchor="middle">${escapeXml(t.title)}</text>
+
+    <g transform="translate(${cardW / 2}, 62)">
+      <circle cx="0" cy="0" r="24" fill="${p.ring}" opacity="0.55"/>
+      <path d="M-13,-14 H13 V-4 C13,5 7,11 0,12 C-7,11 -13,5 -13,-4 Z" fill="${p.main}"/>
+      <path d="M-13,-11 H-19 C-19,-3 -16,2 -11,3" fill="none" stroke="${p.main}" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M13,-11 H19 C19,-3 16,2 11,3" fill="none" stroke="${p.main}" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="-3.5" y="11" width="7" height="6" fill="${p.main}"/>
+      <rect x="-10" y="16.5" width="20" height="3.5" rx="1.5" fill="${p.accent}"/>
+      <text x="0" y="0" fill="${p.badgeText}" font-family="'Segoe UI', Ubuntu, Sans-Serif" font-weight="800" font-size="${rankFontSize}" text-anchor="middle">${escapeXml(t.rank)}</text>
+    </g>
+
+    <text x="${cardW / 2}" y="110" class="t-sub" text-anchor="middle">${escapeXml(t.subtitle)}</text>
+    <text x="${cardW / 2}" y="129" class="t-val" text-anchor="middle">${escapeXml(t.valueLabel)}</text>
+    <rect x="18" y="142" width="121" height="6" rx="3" fill="#2b2847"/>
+    <rect x="18" y="142" width="${barW}" height="6" rx="3" fill="${p.main}"/>
+  </g>`;
+    })
+    .join('');
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="511" height="173" viewBox="-8 -4 511 173" role="img" aria-label="${escapeXml(label)}">
+  <style>
+    .t-title { font: 700 13.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #fe428e; }
+    .t-sub { font: 600 11.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7; }
+    .t-val { font: 700 12.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #f8d847; }
+  </style>${cards}
+</svg>
+`;
+}
+
 async function main() {
   const personalToken = process.env.STATS_TOKEN_PERSONAL?.trim();
   const workToken = process.env.STATS_TOKEN_WORK?.trim();
@@ -602,6 +768,7 @@ async function main() {
   const combinedDaily = new Map();
   const seenRepos = new Set();
   const languageTotals = new Map();
+  let earliestCreatedAt = null;
   const totals = {
     commits: 0,
     prs: 0,
@@ -621,6 +788,9 @@ async function main() {
     totals.contributedRepos += acc.contributedRepos;
     totals.stars += acc.stars;
     if (acc.hasPrivate) includesPrivate = true;
+    if (acc.createdAt && (!earliestCreatedAt || acc.createdAt < earliestCreatedAt)) {
+      earliestCreatedAt = acc.createdAt;
+    }
 
     for (const [date, count] of acc.daily.entries()) {
       combinedDaily.set(date, (combinedDaily.get(date) || 0) + count);
@@ -651,18 +821,30 @@ async function main() {
   const streaks = computeStreaks(combinedDaily);
   totals.totalContributions = streaks.totalContributions;
 
+  const yearsExp = earliestCreatedAt
+    ? Math.max(1, Math.floor((Date.now() - new Date(earliestCreatedAt).getTime()) / (365.25 * 86400 * 1000)))
+    : 1;
+
+  const trophies = buildTrophies(totals, streaks, topLangs.length, yearsExp);
+
   const statsSvg = renderStatsSvg(totals, accountStats.length, includesPrivate);
   const streakSvg = renderStreakSvg(streaks);
   const topLangsSvg = renderTopLangsSvg(topLangs, accountStats.length, includesPrivate);
+  const trophies1Svg = renderTrophyGroupSvg(trophies.slice(0, 3), 'GitHub Trophies Row 1');
+  const trophies2Svg = renderTrophyGroupSvg(trophies.slice(3, 6), 'GitHub Trophies Row 2');
 
   const statsPath = resolve('assets/stats-card.svg');
   const streakPath = resolve('assets/streak-card.svg');
   const topLangsPath = resolve('assets/top-langs-card.svg');
+  const trophies1Path = resolve('assets/trophies-1.svg');
+  const trophies2Path = resolve('assets/trophies-2.svg');
 
   await mkdir(dirname(statsPath), { recursive: true });
   await writeFile(statsPath, statsSvg, 'utf8');
   await writeFile(streakPath, streakSvg, 'utf8');
   await writeFile(topLangsPath, topLangsSvg, 'utf8');
+  await writeFile(trophies1Path, trophies1Svg, 'utf8');
+  await writeFile(trophies2Path, trophies2Svg, 'utf8');
 
   console.log(
     JSON.stringify({
@@ -677,6 +859,7 @@ async function main() {
       currentStreak: streaks.currentStreak.length,
       longestStreak: streaks.longestStreak.length,
       topLanguagesCount: topLangs.length,
+      yearsExp,
     }),
   );
 }

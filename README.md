@@ -78,6 +78,14 @@ hobbies: ["Gaming", "Cinema", "Basket", "Art", "Comedy"]
 
 ---
 
+<h2> 🏆 &nbsp;GitHub Trophies</h2>
+<p align="center">
+  <picture><img src="./assets/trophies-1.svg" alt="GitHub Trophies" width="418" /></picture>
+  <picture><img src="./assets/trophies-2.svg" alt="GitHub Trophies" width="418" /></picture>
+</p>
+
+---
+
 <h2> 🚀 &nbsp;Algunas herramientas que he aprendido</h2>
 
 ### 💻 Lenguajes de Programación
