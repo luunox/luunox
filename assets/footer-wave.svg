@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="84" viewBox="0 0 900 84" role="img" aria-label="Footer wave">
+  <defs>
+    <linearGradient id="fBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0f0e1a"/>
+      <stop offset="50%" stop-color="#191630"/>
+      <stop offset="100%" stop-color="#0f0e1a"/>
+    </linearGradient>
+    <linearGradient id="fWave1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fe428e" stop-opacity="0.4"/>
+      <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.4"/>
+    </linearGradient>
+    <linearGradient id="fWave2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#fe428e" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#f8d847" stop-opacity="0.25"/>
+    </linearGradient>
+    <clipPath id="fClip">
+      <rect x="0.5" y="0.5" width="899" height="83" rx="12"/>
+    </clipPath>
+  </defs>
+  <style>
+    .fw1 { animation: fSlide1 10s linear infinite; }
+    .fw2 { animation: fSlide2 15s linear infinite; }
+    .f-txt { font: 600 13px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #a9fef7; letter-spacing: 0.6px; }
+    @keyframes fSlide1 {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-900px); }
+    }
+    @keyframes fSlide2 {
+      0% { transform: translateX(-900px); }
+      100% { transform: translateX(0px); }
+    }
+  </style>
+  <g clip-path="url(#fClip)">
+    <rect width="900" height="84" fill="url(#fBg)"/>
+    <g class="fw2">
+      <path d="M0,34 C150,62 300,8 450,34 C600,62 750,8 900,34 C1050,62 1200,8 1350,34 C1500,62 1650,8 1800,34 L1800,84 L0,84 Z" fill="url(#fWave2)"/>
+    </g>
+    <g class="fw1">
+      <path d="M0,48 C150,20 300,72 450,48 C600,20 750,72 900,48 C1050,20 1200,72 1350,48 C1500,20 1650,72 1800,48 L1800,84 L0,84 Z" fill="url(#fWave1)"/>
+    </g>
+    <text x="450" y="48" class="f-txt" text-anchor="middle">✨ Gracias por visitar mi perfil · ¡Construyamos algo increíble juntos! ✨</text>
+  </g>
+  <rect x="0.5" y="0.5" width="899" height="83" rx="12" fill="none" stroke="#2b2847"/>
+</svg>
