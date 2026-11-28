@@ -1549,26 +1549,11 @@ async function main() {
   const trophies = buildTrophies(totals, streaks, topLangs.length, yearsExp);
   const techCategories = JSON.parse(await readFile(resolve('.github/scripts/tech-icons.json'), 'utf8'));
 
-  const statsSvg = renderStatsSvg(totals, accountStats.length, includesPrivate);
-  const streakSvg = renderStreakSvg(streaks);
-  const topLangsSvg = renderTopLangsSvg(topLangs, accountStats.length, includesPrivate);
-  const trophies1Svg = renderTrophyGroupSvg(trophies.slice(0, 3), 'GitHub Trophies Row 1');
-  const trophies2Svg = renderTrophyGroupSvg(trophies.slice(3, 6), 'GitHub Trophies Row 2');
   const dashboardSvg = renderProfileDashboardSvg(totals, streaks, topLangs, trophies, techCategories, accountStats.length, includesPrivate);
 
-  const statsPath = resolve('assets/stats-card.svg');
-  const streakPath = resolve('assets/streak-card.svg');
-  const topLangsPath = resolve('assets/top-langs-card.svg');
-  const trophies1Path = resolve('assets/trophies-1.svg');
-  const trophies2Path = resolve('assets/trophies-2.svg');
   const dashboardPath = resolve('assets/profile-dashboard.svg');
 
-  await mkdir(dirname(statsPath), { recursive: true });
-  await writeFile(statsPath, statsSvg, 'utf8');
-  await writeFile(streakPath, streakSvg, 'utf8');
-  await writeFile(topLangsPath, topLangsSvg, 'utf8');
-  await writeFile(trophies1Path, trophies1Svg, 'utf8');
-  await writeFile(trophies2Path, trophies2Svg, 'utf8');
+  await mkdir(dirname(dashboardPath), { recursive: true });
   await writeFile(dashboardPath, dashboardSvg, 'utf8');
 
   console.log(
