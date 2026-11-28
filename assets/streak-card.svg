@@ -25,6 +25,8 @@
     .range { font: 400 11px 'Segoe UI', Ubuntu, Sans-Serif; fill: #8b88a8; }
     .k-glow { animation: kPulse 4.5s ease-in-out infinite; }
     .k-beam { animation: kSweep 6s linear infinite; }
+    .k-st1 { animation: kTw 3.3s ease-in-out infinite; }
+    .k-st2 { animation: kTw 4.4s ease-in-out 0.9s infinite; }
     @keyframes kPulse {
       0%, 100% { opacity: 0.65; }
       50% { opacity: 1; }
@@ -32,6 +34,10 @@
     @keyframes kSweep {
       0% { transform: translateX(520px); }
       100% { transform: translateX(-160px); }
+    }
+    @keyframes kTw {
+      0%, 100% { opacity: 0.14; }
+      50% { opacity: 0.85; }
     }
   </style>
   <g clip-path="url(#kClip)">
@@ -43,6 +49,13 @@
       <line x1="297" y1="0" x2="297" y2="195"/><line x1="396" y1="0" x2="396" y2="195"/>
     </g>
     <circle class="k-glow" cx="247.5" cy="76" r="115" fill="url(#kGlow)"/>
+    <circle class="k-st1" cx="28" cy="24" r="1.2" fill="#a9fef7"/>
+    <circle class="k-st2" cx="142" cy="34" r="1.1" fill="#f8d847"/>
+    <circle class="k-st1" cx="195" cy="18" r="1.2" fill="#ffffff"/>
+    <circle class="k-st2" cx="352" cy="24" r="1.3" fill="#fe428e"/>
+    <circle class="k-st1" cx="468" cy="32" r="1.1" fill="#a9fef7"/>
+    <circle class="k-st2" cx="44" cy="168" r="1.2" fill="#c7d2fe"/>
+    <circle class="k-st1" cx="458" cy="170" r="1.2" fill="#f8d847"/>
     <rect class="k-beam" x="0" y="0.5" width="150" height="2" fill="url(#kBeam)"/>
   </g>
   <rect x="0.5" y="0.5" width="494" height="194" rx="6" fill="none" stroke="#2b2847"/>
@@ -50,7 +63,7 @@
   <line x1="330" y1="28" x2="330" y2="167" stroke="#2b2847" stroke-width="1"/>
 
   <g transform="translate(82.5, 0)">
-    <text x="0" y="78" class="num" text-anchor="middle">849</text>
+    <text x="0" y="78" class="num" text-anchor="middle">850</text>
     <text x="0" y="108" class="heading" text-anchor="middle">Total Contributions</text>
     <text x="0" y="132" class="range" text-anchor="middle">Jul 27, 2021 - Present</text>
   </g>

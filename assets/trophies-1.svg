@@ -19,6 +19,8 @@
     .t-val { font: 700 12.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #f8d847; }
     .t-aura { animation: tPulse 3.6s ease-in-out infinite; }
     .t-beam { animation: tSweep 5s linear infinite; }
+    .t-st1 { animation: tTw 3.2s ease-in-out infinite; }
+    .t-st2 { animation: tTw 4.3s ease-in-out infinite; }
     @keyframes tPulse {
       0%, 100% { opacity: 0.4; }
       50% { opacity: 0.88; }
@@ -26,6 +28,10 @@
     @keyframes tSweep {
       0% { transform: translateX(-80px); }
       100% { transform: translateX(170px); }
+    }
+    @keyframes tTw {
+      0%, 100% { opacity: 0.14; }
+      50% { opacity: 0.85; }
     }
   </style>
   <g transform="translate(0, 0)">
@@ -35,6 +41,10 @@
         <line x1="0" y1="41" x2="157" y2="41"/><line x1="0" y1="82" x2="157" y2="82"/><line x1="0" y1="123" x2="157" y2="123"/>
         <line x1="52" y1="0" x2="52" y2="165"/><line x1="104" y1="0" x2="104" y2="165"/>
       </g>
+      <circle class="t-st1" cx="18" cy="36" r="1.1" fill="#a9fef7" style="animation-delay:0.0s"/>
+      <circle class="t-st2" cx="138" cy="46" r="1.2" fill="#fe428e" style="animation-delay:0.0s"/>
+      <circle class="t-st1" cx="22" cy="118" r="1" fill="#f8d847" style="animation-delay:0.0s"/>
+      <circle class="t-st2" cx="140" cy="114" r="1.1" fill="#ffffff" style="animation-delay:0.0s"/>
       <rect class="t-beam" x="0" y="0.5" width="75" height="2" fill="url(#tBeam)" style="animation-delay:0.0s"/>
     </g>
     <rect x="0.5" y="0.5" width="156" height="164" rx="6" fill="none" stroke="#2b2847"/>
@@ -51,9 +61,9 @@
     </g>
 
     <text x="78.5" y="110" class="t-sub" text-anchor="middle">Ultra Committer</text>
-    <text x="78.5" y="129" class="t-val" text-anchor="middle">675</text>
+    <text x="78.5" y="129" class="t-val" text-anchor="middle">676</text>
     <rect x="18" y="142" width="121" height="6" rx="3" fill="#2b2847"/>
-    <rect x="18" y="142" width="42" height="6" rx="3" fill="#a9fef7"/>
+    <rect x="18" y="142" width="43" height="6" rx="3" fill="#a9fef7"/>
   </g>
   <g transform="translate(169, 0)">
     <g clip-path="url(#tc1)">
@@ -62,6 +72,10 @@
         <line x1="0" y1="41" x2="157" y2="41"/><line x1="0" y1="82" x2="157" y2="82"/><line x1="0" y1="123" x2="157" y2="123"/>
         <line x1="52" y1="0" x2="52" y2="165"/><line x1="104" y1="0" x2="104" y2="165"/>
       </g>
+      <circle class="t-st1" cx="18" cy="36" r="1.1" fill="#a9fef7" style="animation-delay:0.7s"/>
+      <circle class="t-st2" cx="138" cy="46" r="1.2" fill="#fe428e" style="animation-delay:0.9s"/>
+      <circle class="t-st1" cx="22" cy="118" r="1" fill="#f8d847" style="animation-delay:1.1s"/>
+      <circle class="t-st2" cx="140" cy="114" r="1.1" fill="#ffffff" style="animation-delay:0.5s"/>
       <rect class="t-beam" x="0" y="0.5" width="75" height="2" fill="url(#tBeam)" style="animation-delay:1.4s"/>
     </g>
     <rect x="0.5" y="0.5" width="156" height="164" rx="6" fill="none" stroke="#2b2847"/>
@@ -89,6 +103,10 @@
         <line x1="0" y1="41" x2="157" y2="41"/><line x1="0" y1="82" x2="157" y2="82"/><line x1="0" y1="123" x2="157" y2="123"/>
         <line x1="52" y1="0" x2="52" y2="165"/><line x1="104" y1="0" x2="104" y2="165"/>
       </g>
+      <circle class="t-st1" cx="18" cy="36" r="1.1" fill="#a9fef7" style="animation-delay:1.4s"/>
+      <circle class="t-st2" cx="138" cy="46" r="1.2" fill="#fe428e" style="animation-delay:1.8s"/>
+      <circle class="t-st1" cx="22" cy="118" r="1" fill="#f8d847" style="animation-delay:2.2s"/>
+      <circle class="t-st2" cx="140" cy="114" r="1.1" fill="#ffffff" style="animation-delay:1.0s"/>
       <rect class="t-beam" x="0" y="0.5" width="75" height="2" fill="url(#tBeam)" style="animation-delay:2.8s"/>
     </g>
     <rect x="0.5" y="0.5" width="156" height="164" rx="6" fill="none" stroke="#2b2847"/>
@@ -105,7 +123,7 @@
     </g>
 
     <text x="78.5" y="110" class="t-sub" text-anchor="middle">Active Builder</text>
-    <text x="78.5" y="129" class="t-val" text-anchor="middle">849</text>
+    <text x="78.5" y="129" class="t-val" text-anchor="middle">850</text>
     <rect x="18" y="142" width="121" height="6" rx="3" fill="#2b2847"/>
     <rect x="18" y="142" width="36" height="6" rx="3" fill="#a9fef7"/>
   </g>
