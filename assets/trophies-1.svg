@@ -51,7 +51,7 @@
     </g>
 
     <text x="78.5" y="110" class="t-sub" text-anchor="middle">Ultra Committer</text>
-    <text x="78.5" y="129" class="t-val" text-anchor="middle">673</text>
+    <text x="78.5" y="129" class="t-val" text-anchor="middle">674</text>
     <rect x="18" y="142" width="121" height="6" rx="3" fill="#2b2847"/>
     <rect x="18" y="142" width="42" height="6" rx="3" fill="#a9fef7"/>
   </g>
@@ -105,7 +105,7 @@
     </g>
 
     <text x="78.5" y="110" class="t-sub" text-anchor="middle">Active Builder</text>
-    <text x="78.5" y="129" class="t-val" text-anchor="middle">847</text>
+    <text x="78.5" y="129" class="t-val" text-anchor="middle">848</text>
     <rect x="18" y="142" width="121" height="6" rx="3" fill="#2b2847"/>
     <rect x="18" y="142" width="36" height="6" rx="3" fill="#a9fef7"/>
   </g>
