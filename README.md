@@ -30,7 +30,7 @@
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=luunox&label=Vistas%20del%20perfil&color=0e74b4&style=flat" alt="luunox" />
+  <picture><img src="https://komarev.com/ghpvc/?username=luunox&label=VISTAS+DEL+PERFIL&color=fe428e&style=for-the-badge" alt="Vistas del perfil" /></picture>
 </p>
 
 ---
