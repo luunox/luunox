@@ -1,15 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="511" height="173" viewBox="-8 -4 511 173" role="img" aria-label="GitHub Trophies Row 2">
+  <defs>
+    <linearGradient id="tCardBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d0c18"/>
+      <stop offset="100%" stop-color="#151428"/>
+    </linearGradient>
+    <linearGradient id="tBeam" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fe428e" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#a9fef7" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#fe428e" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="tc0"><rect x="0.5" y="0.5" width="156" height="164" rx="6"/></clipPath>
+    <clipPath id="tc1"><rect x="0.5" y="0.5" width="156" height="164" rx="6"/></clipPath>
+    <clipPath id="tc2"><rect x="0.5" y="0.5" width="156" height="164" rx="6"/></clipPath>
+  </defs>
   <style>
     .t-title { font: 700 13.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #fe428e; }
     .t-sub { font: 600 11.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #a9fef7; }
     .t-val { font: 700 12.5px 'Segoe UI', Ubuntu, Sans-Serif; fill: #f8d847; }
+    .t-aura { animation: tPulse 3.6s ease-in-out infinite; }
+    .t-beam { animation: tSweep 5s linear infinite; }
+    @keyframes tPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 0.88; }
+    }
+    @keyframes tSweep {
+      0% { transform: translateX(-80px); }
+      100% { transform: translateX(170px); }
+    }
   </style>
   <g transform="translate(0, 0)">
-    <rect x="0.5" y="0.5" width="156" height="164" rx="6" fill="#141321" stroke="#2b2847"/>
+    <g clip-path="url(#tc0)">
+      <rect x="0" y="0" width="157" height="165" fill="url(#tCardBg)"/>
+      <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+        <line x1="0" y1="41" x2="157" y2="41"/><line x1="0" y1="82" x2="157" y2="82"/><line x1="0" y1="123" x2="157" y2="123"/>
+        <line x1="52" y1="0" x2="52" y2="165"/><line x1="104" y1="0" x2="104" y2="165"/>
+      </g>
+      <rect class="t-beam" x="0" y="0.5" width="75" height="2" fill="url(#tBeam)" style="animation-delay:0.0s"/>
+    </g>
+    <rect x="0.5" y="0.5" width="156" height="164" rx="6" fill="none" stroke="#2b2847"/>
     <text x="78.5" y="24" class="t-title" text-anchor="middle">Longest Streak</text>
 
     <g transform="translate(78.5, 62)">
-      <circle cx="0" cy="0" r="24" fill="#194620" opacity="0.55"/>
+      <circle class="t-aura" cx="0" cy="0" r="24" fill="#194620" style="animation-delay:0.0s"/>
       <path d="M-13,-14 H13 V-4 C13,5 7,11 0,12 C-7,11 -13,5 -13,-4 Z" fill="#56d364"/>
       <path d="M-13,-11 H-19 C-19,-3 -16,2 -11,3" fill="none" stroke="#56d364" stroke-width="2.6" stroke-linecap="round"/>
       <path d="M13,-11 H19 C19,-3 16,2 11,3" fill="none" stroke="#56d364" stroke-width="2.6" stroke-linecap="round"/>
@@ -24,11 +56,19 @@
     <rect x="18" y="142" width="104" height="6" rx="3" fill="#56d364"/>
   </g>
   <g transform="translate(169, 0)">
-    <rect x="0.5" y="0.5" width="156" height="164" rx="6" fill="#141321" stroke="#2b2847"/>
+    <g clip-path="url(#tc1)">
+      <rect x="0" y="0" width="157" height="165" fill="url(#tCardBg)"/>
+      <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+        <line x1="0" y1="41" x2="157" y2="41"/><line x1="0" y1="82" x2="157" y2="82"/><line x1="0" y1="123" x2="157" y2="123"/>
+        <line x1="52" y1="0" x2="52" y2="165"/><line x1="104" y1="0" x2="104" y2="165"/>
+      </g>
+      <rect class="t-beam" x="0" y="0.5" width="75" height="2" fill="url(#tBeam)" style="animation-delay:1.4s"/>
+    </g>
+    <rect x="0.5" y="0.5" width="156" height="164" rx="6" fill="none" stroke="#2b2847"/>
     <text x="78.5" y="24" class="t-title" text-anchor="middle">Polyglot</text>
 
     <g transform="translate(78.5, 62)">
-      <circle cx="0" cy="0" r="24" fill="#5c4b14" opacity="0.55"/>
+      <circle class="t-aura" cx="0" cy="0" r="24" fill="#5c4b14" style="animation-delay:0.8s"/>
       <path d="M-13,-14 H13 V-4 C13,5 7,11 0,12 C-7,11 -13,5 -13,-4 Z" fill="#f8d847"/>
       <path d="M-13,-11 H-19 C-19,-3 -16,2 -11,3" fill="none" stroke="#f8d847" stroke-width="2.6" stroke-linecap="round"/>
       <path d="M13,-11 H19 C19,-3 16,2 11,3" fill="none" stroke="#f8d847" stroke-width="2.6" stroke-linecap="round"/>
@@ -43,11 +83,19 @@
     <rect x="18" y="142" width="30" height="6" rx="3" fill="#f8d847"/>
   </g>
   <g transform="translate(338, 0)">
-    <rect x="0.5" y="0.5" width="156" height="164" rx="6" fill="#141321" stroke="#2b2847"/>
+    <g clip-path="url(#tc2)">
+      <rect x="0" y="0" width="157" height="165" fill="url(#tCardBg)"/>
+      <g stroke="#ffffff" stroke-opacity="0.03" stroke-width="1">
+        <line x1="0" y1="41" x2="157" y2="41"/><line x1="0" y1="82" x2="157" y2="82"/><line x1="0" y1="123" x2="157" y2="123"/>
+        <line x1="52" y1="0" x2="52" y2="165"/><line x1="104" y1="0" x2="104" y2="165"/>
+      </g>
+      <rect class="t-beam" x="0" y="0.5" width="75" height="2" fill="url(#tBeam)" style="animation-delay:2.8s"/>
+    </g>
+    <rect x="0.5" y="0.5" width="156" height="164" rx="6" fill="none" stroke="#2b2847"/>
     <text x="78.5" y="24" class="t-title" text-anchor="middle">Experience</text>
 
     <g transform="translate(78.5, 62)">
-      <circle cx="0" cy="0" r="24" fill="#1f4e52" opacity="0.55"/>
+      <circle class="t-aura" cx="0" cy="0" r="24" fill="#1f4e52" style="animation-delay:1.6s"/>
       <path d="M-13,-14 H13 V-4 C13,5 7,11 0,12 C-7,11 -13,5 -13,-4 Z" fill="#a9fef7"/>
       <path d="M-13,-11 H-19 C-19,-3 -16,2 -11,3" fill="none" stroke="#a9fef7" stroke-width="2.6" stroke-linecap="round"/>
       <path d="M13,-11 H19 C19,-3 16,2 11,3" fill="none" stroke="#a9fef7" stroke-width="2.6" stroke-linecap="round"/>
