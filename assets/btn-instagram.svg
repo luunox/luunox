@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="56" viewBox="0 0 180 56" role="img" aria-label="Instagram">
+  <defs>
+    <linearGradient id="igBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8d847"/>
+      <stop offset="50%" stop-color="#fe428e"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="igIcon" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#feda75"/>
+      <stop offset="30%" stop-color="#fa7e1e"/>
+      <stop offset="65%" stop-color="#d62976"/>
+      <stop offset="100%" stop-color="#962fbf"/>
+    </linearGradient>
+    <linearGradient id="igFill" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2a1632"/>
+      <stop offset="100%" stop-color="#19132c"/>
+    </linearGradient>
+    <radialGradient id="igGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fe428e" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#fe428e" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .t1 { font: 700 13.5px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #ffffff; }
+    .t2 { font: 600 10px 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace; fill: #f9a8d4; }
+    .st { animation: tw 3.1s ease-in-out 0.7s infinite; }
+    @keyframes tw { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.95; } }
+  </style>
+  <rect width="180" height="56" fill="#100f22"/>
+  <line x1="90" y1="0" x2="90" y2="56" stroke="#ffffff" stroke-opacity="0.025" stroke-width="1"/>
+  <ellipse cx="90" cy="28" rx="84" ry="25" fill="url(#igGlow)"/>
+  <circle class="st" cx="10" cy="49" r="1.1" fill="#f8d847"/>
+  <rect x="8" y="6" width="164" height="44" rx="10" fill="url(#igFill)" stroke="url(#igBorder)" stroke-width="1.3"/>
+  <rect x="22" y="15" width="26" height="26" rx="7" fill="url(#igIcon)"/>
+  <rect x="26.5" y="19.5" width="17" height="17" rx="4.5" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+  <circle cx="35" cy="28" r="4.1" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+  <circle cx="40.3" cy="22.7" r="1.15" fill="#ffffff"/>
+  <text x="59" y="27" class="t1">Instagram</text>
+  <text x="59" y="41" class="t2">@luunox.of</text>
+</svg>

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Kevin Rojas - Full Stack Developer">
+  <defs>
+    <linearGradient id="topSpaceBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0b0a16"/>
+      <stop offset="55%" stop-color="#131127"/>
+      <stop offset="100%" stop-color="#100f22"/>
+    </linearGradient>
+    <radialGradient id="nebPink" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fe428e" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#fe428e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fe428e"/>
+      <stop offset="50%" stop-color="#f8d847"/>
+      <stop offset="100%" stop-color="#a9fef7"/>
+    </linearGradient>
+    <linearGradient id="meteorG" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a9fef7" stop-opacity="0"/>
+      <stop offset="85%" stop-color="#a9fef7" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="lineL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fe428e" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#fe428e" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="lineR" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="topClip">
+      <path d="M14.5,0.5 H885.5 A14,14 0 0 1 899.5,14.5 V300 H0.5 V14.5 A14,14 0 0 1 14.5,0.5 Z"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .greeting { font: 600 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #a9fef7; letter-spacing: 2.5px; text-transform: uppercase; }
+    .hero-name { font: 800 39px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: url(#titleGrad); }
+    .hero-role { font: 500 16px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #e2e8f0; }
+    .pill-txt { font: 600 11.5px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #cbd5e1; }
+    .bio { font: 400 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #dbe4f0; }
+    .b-hi { font: 700 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #ffffff; }
+    .b-pink { font: 700 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #fe428e; }
+    .b-cyan { font: 700 14px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #a9fef7; }
+    .chat-hdr { font: 700 14.5px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #e2e8f0; letter-spacing: 0.4px; }
+
+    .orb1 { animation: f1 13s ease-in-out infinite; }
+    .orb2 { animation: f2 16s ease-in-out infinite; }
+    .st1 { animation: tw 3.0s ease-in-out infinite; }
+    .st2 { animation: tw 4.2s ease-in-out 1.1s infinite; }
+    .st3 { animation: tw 2.7s ease-in-out 0.5s infinite; }
+    .meteor1 { animation: sh1 8.5s ease-in infinite; }
+
+    @keyframes f1 { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(42px, 16px); } }
+    @keyframes f2 { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(-44px, -14px); } }
+    @keyframes tw { 0%, 100% { opacity: 0.16; } 50% { opacity: 0.95; } }
+    @keyframes sh1 {
+      0%, 74% { transform: translate(-120px, 18px); opacity: 0; }
+      78% { opacity: 0.92; }
+      94% { transform: translate(820px, 175px); opacity: 0; }
+      100% { transform: translate(820px, 175px); opacity: 0; }
+    }
+  </style>
+
+  <g clip-path="url(#topClip)">
+    <rect width="900" height="300" fill="url(#topSpaceBg)"/>
+
+    <g stroke="#ffffff" stroke-opacity="0.025" stroke-width="1">
+      <line x1="0" y1="50" x2="900" y2="50"/>
+      <line x1="0" y1="115" x2="900" y2="115"/>
+      <line x1="0" y1="180" x2="900" y2="180"/>
+      <line x1="0" y1="245" x2="900" y2="245"/>
+      <line x1="90" y1="0" x2="90" y2="300"/>
+      <line x1="180" y1="0" x2="180" y2="300"/>
+      <line x1="270" y1="0" x2="270" y2="300"/>
+      <line x1="360" y1="0" x2="360" y2="300"/>
+      <line x1="450" y1="0" x2="450" y2="300"/>
+      <line x1="540" y1="0" x2="540" y2="300"/>
+      <line x1="630" y1="0" x2="630" y2="300"/>
+      <line x1="720" y1="0" x2="720" y2="300"/>
+      <line x1="810" y1="0" x2="810" y2="300"/>
+    </g>
+
+    <g class="orb1"><circle cx="165" cy="95" r="185" fill="url(#nebPink)"/></g>
+    <g class="orb2"><circle cx="745" cy="115" r="180" fill="url(#nebCyan)"/></g>
+
+    <circle class="st1" cx="42" cy="26" r="1.4" fill="#a9fef7"/>
+    <circle class="st2" cx="118" cy="52" r="1.1" fill="#ffffff"/>
+    <circle class="st3" cx="196" cy="22" r="1.5" fill="#fe428e"/>
+    <circle class="st1" cx="288" cy="64" r="1.2" fill="#f8d847"/>
+    <circle class="st2" cx="612" cy="28" r="1.4" fill="#a9fef7"/>
+    <circle class="st3" cx="708" cy="56" r="1.2" fill="#f8d847"/>
+    <circle class="st1" cx="814" cy="30" r="1.8" fill="#fe428e"/>
+    <circle class="st2" cx="864" cy="88" r="1.2" fill="#ffffff"/>
+    <circle class="st3" cx="58" cy="152" r="1.3" fill="#f8d847"/>
+    <circle class="st1" cx="842" cy="168" r="1.5" fill="#a9fef7"/>
+    <circle class="st2" cx="114" cy="244" r="1.2" fill="#c7d2fe"/>
+    <circle class="st3" cx="784" cy="248" r="1.3" fill="#fe428e"/>
+    <circle class="st1" cx="38" cy="280" r="1.3" fill="#a9fef7"/>
+    <circle class="st2" cx="862" cy="282" r="1.3" fill="#f8d847"/>
+
+    <g class="meteor1">
+      <line x1="0" y1="0" x2="78" y2="14" stroke="url(#meteorG)" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="78" cy="14" r="1.8" fill="#ffffff"/>
+    </g>
+
+    <text x="450" y="48" class="greeting" text-anchor="middle">¡Hola! Bienvenido a mi perfil</text>
+    <text x="450" y="94" class="hero-name" text-anchor="middle">Kevin Rojas · @luunox</text>
+    <text x="450" y="124" class="hero-role" text-anchor="middle">Full Stack Developer  ·  UI/UX  ·  IoT + IA  ·  Lima, Perú</text>
+
+    <g transform="translate(178, 140)">
+      <rect x="0" y="0" width="166" height="24" rx="12" fill="#141321" fill-opacity="0.78" stroke="#fe428e" stroke-opacity="0.55"/>
+      <text x="83" y="16" class="pill-txt" text-anchor="middle">⚡ Self-Taught Dev</text>
+      <rect x="180" y="0" width="184" height="24" rx="12" fill="#141321" fill-opacity="0.78" stroke="#a9fef7" stroke-opacity="0.5"/>
+      <text x="272" y="16" class="pill-txt" text-anchor="middle">☸️ Learning Kubernetes</text>
+      <rect x="378" y="0" width="166" height="24" rx="12" fill="#141321" fill-opacity="0.78" stroke="#f8d847" stroke-opacity="0.5"/>
+      <text x="461" y="16" class="pill-txt" text-anchor="middle">💡 Tech with Purpose</text>
+    </g>
+
+    <text x="450" y="198" class="bio" text-anchor="middle">
+      Soy <tspan class="b-pink">Kevin Rojas</tspan>, <tspan class="b-hi">Full Stack Developer</tspan> y diseñador autodidacta desde <tspan class="b-cyan">Lima, Perú 🇵🇪</tspan>.
+    </text>
+    <text x="450" y="221" class="bio" text-anchor="middle">
+      Me apasiona unir el <tspan class="b-hi">desarrollo web</tspan>, <tspan class="b-hi">UI/UX</tspan>, <tspan class="b-hi">IoT</tspan> e <tspan class="b-hi">Inteligencia Artificial</tspan> para construir soluciones con impacto real.
+    </text>
+    <text x="450" y="244" class="bio" text-anchor="middle">
+      Actualmente profundizo en <tspan class="b-cyan">Kubernetes ☸️</tspan> con la meta de crear tecnología que ayude a personas ciegas a volver a ver. 💡
+    </text>
+
+    <!-- Conectemos y chateemos heading seamlessly integrated -->
+    <rect x="148" y="278" width="170" height="1.5" rx="0.75" fill="url(#lineL)"/>
+    <circle cx="322" cy="278.75" r="2.2" fill="#fe428e"/>
+    <text x="450" y="283" class="chat-hdr" text-anchor="middle">💬  Conectemos y chateemos</text>
+    <circle cx="578" cy="278.75" r="2.2" fill="#a9fef7"/>
+    <rect x="582" y="278" width="170" height="1.5" rx="0.75" fill="url(#lineR)"/>
+  </g>
+
+  <path d="M0.5,300 V14.5 A14,14 0 0 1 14.5,0.5 H885.5 A14,14 0 0 1 899.5,14.5 V300" fill="none" stroke="#2b2847"/>
+</svg>
