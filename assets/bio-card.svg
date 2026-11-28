@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="128" viewBox="0 0 900 128" role="img" aria-label="Bio de Kevin Rojas">
+  <defs>
+    <linearGradient id="bBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#141229" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#1b1736" stop-opacity="0.62"/>
+      <stop offset="100%" stop-color="#11182c" stop-opacity="0.72"/>
+    </linearGradient>
+    <radialGradient id="bNeb1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fe428e" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fe428e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bNeb2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00e5ff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bBorder" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fe428e" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="bMeteor" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a9fef7" stop-opacity="0"/>
+      <stop offset="85%" stop-color="#a9fef7" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+    </linearGradient>
+    <clipPath id="bClip">
+      <rect x="0.5" y="0.5" width="899" height="127" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .bio { font: 400 14.5px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #dbe4f0; }
+    .hi { font: 700 14.5px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #ffffff; }
+    .pink { font: 700 14.5px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #fe428e; }
+    .cyan { font: 700 14.5px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #a9fef7; }
+    .gold { font: 700 14.5px 'Segoe UI', -apple-system, BlinkMacSystemFont, Ubuntu, sans-serif; fill: #f8d847; }
+
+    .n1 { animation: bFloat1 12s ease-in-out infinite; }
+    .n2 { animation: bFloat2 14s ease-in-out infinite; }
+    .bs1 { animation: bTw 2.9s ease-in-out infinite; }
+    .bs2 { animation: bTw 3.8s ease-in-out 1s infinite; }
+    .bs3 { animation: bTw 4.5s ease-in-out 1.8s infinite; }
+    .bshoot { animation: bShoot 9s ease-in infinite; }
+
+    @keyframes bFloat1 {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(40px, 10px); }
+    }
+    @keyframes bFloat2 {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(-40px, -10px); }
+    }
+    @keyframes bTw {
+      0%, 100% { opacity: 0.16; }
+      50% { opacity: 0.95; }
+    }
+    @keyframes bShoot {
+      0%, 76% { transform: translate(-100px, -6px); opacity: 0; }
+      80% { opacity: 0.9; }
+      95% { transform: translate(820px, 55px); opacity: 0; }
+      100% { transform: translate(820px, 55px); opacity: 0; }
+    }
+  </style>
+
+  <g clip-path="url(#bClip)">
+    <rect width="900" height="128" fill="url(#bBg)"/>
+    <g class="n1"><circle cx="150" cy="64" r="160" fill="url(#bNeb1)"/></g>
+    <g class="n2"><circle cx="760" cy="64" r="170" fill="url(#bNeb2)"/></g>
+
+    <!-- Animated twinkling stars -->
+    <circle class="bs1" cx="34" cy="22" r="1.4" fill="#a9fef7"/>
+    <circle class="bs2" cx="76" cy="96" r="1.2" fill="#fe428e"/>
+    <circle class="bs3" cx="122" cy="18" r="1.1" fill="#ffffff"/>
+    <circle class="bs1" cx="164" cy="108" r="1.3" fill="#f8d847"/>
+    <circle class="bs2" cx="268" cy="16" r="1.1" fill="#c7d2fe"/>
+    <circle class="bs3" cx="425" cy="112" r="1.2" fill="#a9fef7"/>
+    <circle class="bs1" cx="628" cy="16" r="1.2" fill="#fe428e"/>
+    <circle class="bs2" cx="745" cy="108" r="1.3" fill="#f8d847"/>
+    <circle class="bs3" cx="812" cy="20" r="1.5" fill="#a9fef7"/>
+    <circle class="bs1" cx="862" cy="88" r="1.2" fill="#ffffff"/>
+    <circle class="bs2" cx="842" cy="48" r="1.1" fill="#c7d2fe"/>
+    <circle class="bs3" cx="48" cy="62" r="1.1" fill="#f8d847"/>
+
+    <!-- Shooting star -->
+    <g class="bshoot">
+      <line x1="0" y1="10" x2="68" y2="16" stroke="url(#bMeteor)" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="68" cy="16" r="1.6" fill="#ffffff"/>
+    </g>
+
+    <!-- Bio text -->
+    <text x="450" y="42" class="bio" text-anchor="middle">
+      Soy <tspan class="pink">Kevin Rojas</tspan>, <tspan class="hi">Full Stack Developer</tspan> y diseñador autodidacta desde <tspan class="cyan">Lima, Perú 🇵🇪</tspan>.
+    </text>
+    <text x="450" y="69" class="bio" text-anchor="middle">
+      Me apasiona unir el <tspan class="hi">desarrollo web</tspan>, <tspan class="hi">UI/UX</tspan>, <tspan class="hi">IoT</tspan> e <tspan class="hi">Inteligencia Artificial</tspan> para construir soluciones con impacto real.
+    </text>
+    <text x="450" y="96" class="bio" text-anchor="middle">
+      Actualmente profundizo en <tspan class="cyan">Kubernetes ☸️</tspan> con la meta de crear tecnología que ayude a personas ciegas a volver a ver. <tspan class="gold">💡</tspan>
+    </text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="899" height="127" rx="12" fill="none" stroke="url(#bBorder)"/>
+</svg>

@@ -3,9 +3,7 @@
 </p>
 
 <p align="center">
-  Soy <strong>Kevin Rojas</strong>, <strong>Full Stack Developer</strong> y diseñador autodidacta desde <strong>Lima, Perú 🇵🇪</strong>.<br/>
-  Me apasiona unir el <strong>desarrollo web</strong>, el <strong>UI/UX</strong>, el <strong>IoT</strong> y la <strong>Inteligencia Artificial</strong> para construir soluciones con impacto real.<br/>
-  Actualmente estoy profundizando en <strong>Kubernetes</strong> ☸️ y mi mayor meta es crear tecnología que ayude a personas ciegas a volver a ver. 💡
+  <picture><img src="./assets/bio-card.svg" alt="Bio de Kevin Rojas" width="100%" /></picture>
 </p>
 
 <h3 align="center">Conectemos y chateemos 💬</h3>
